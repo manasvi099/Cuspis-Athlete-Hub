@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 
 {% block title %}About Us | Cuspis Athlete Hub{% endblock %}
@@ -8,7 +9,8 @@
         max-width: 1250px;
         margin: auto;
         padding: 45px 25px;
-        color: var(--text);
+        color: #f5f3ff;
+        font-family: 'Inter', sans-serif;
     }
 
     /* HERO */
@@ -19,9 +21,12 @@
         align-items: center;
         gap: 35px;
         padding: 55px;
-        background: linear-gradient(135deg, #111914, #222d23);
-        border: 1px solid var(--border);
+        background:
+            radial-gradient(ellipse at top left, rgba(147,51,234,.22), transparent 60%),
+            linear-gradient(135deg, #171126, #211632);
+        border: 1px solid rgba(192,132,252,.22);
         border-radius: 22px;
+        box-shadow: 0 18px 50px rgba(0,0,0,.2);
     }
 
     .about-hero-content {
@@ -30,29 +35,35 @@
 
     .about-label {
         display: inline-block;
-        color: var(--primary);
+        color: #c084fc;
+        font-family: 'Inter', sans-serif;
         font-size: 12px;
-        font-weight: 800;
-        letter-spacing: 2px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        line-height: 1.5;
         margin-bottom: 18px;
     }
 
     .about-hero h1 {
-        color: white;
+        color: #ffffff;
+        font-family: 'Outfit', sans-serif;
         font-size: clamp(32px, 4vw, 48px);
-        line-height: 1.15;
+        line-height: 1.2;
         margin-bottom: 20px;
-        font-weight: 800;
+        font-weight: 700;
+        letter-spacing: -0.8px;
     }
 
     .about-hero h1 span {
-        color: var(--primary);
+        color: #c084fc;
     }
 
     .about-hero p {
-        color: #b7c3b8;
-        line-height: 1.9;
+        color: #b9b0c9;
+        font-family: 'Inter', sans-serif;
+        line-height: 1.8;
         font-size: 15px;
+        font-weight: 400;
         margin: 0;
     }
 
@@ -60,11 +71,12 @@
         min-height: 330px;
         border-radius: 16px;
         background-image:
-            linear-gradient(rgba(0,0,0,0.08), rgba(0,0,0,0.15)),
+            linear-gradient(rgba(15,8,25,.08), rgba(15,8,25,.15)),
             url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=85");
         background-size: cover;
         background-position: center;
-        border: 1px solid rgba(255,255,255,0.12);
+        border: 1px solid rgba(192,132,252,.25);
+        box-shadow: 0 15px 35px rgba(0,0,0,.25);
     }
 
     /* INTRO */
@@ -76,22 +88,29 @@
     }
 
     .about-intro span {
-        color: var(--primary);
+        color: #c084fc;
+        font-family: 'Inter', sans-serif;
         font-size: 12px;
-        font-weight: 800;
-        letter-spacing: 2px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        line-height: 1.5;
     }
 
     .about-intro h2 {
-        color: var(--text);
+        color: #f5f3ff;
+        font-family: 'Outfit', sans-serif;
         font-size: clamp(25px, 3vw, 34px);
+        line-height: 1.25;
         margin: 12px 0;
-        font-weight: 800;
+        font-weight: 700;
     }
 
     .about-intro p {
-        color: var(--muted);
-        line-height: 1.8;
+        color: #a6a0b5;
+        font-family: 'Inter', sans-serif;
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 1.7;
     }
 
     /* CONTENT CARDS */
@@ -104,16 +123,16 @@
 
     .about-card {
         padding: 30px;
-        background: var(--surface);
-        border: 1px solid var(--border);
+        background: linear-gradient(145deg, #191426, #110e19);
+        border: 1px solid rgba(192,132,252,.16);
         border-radius: 16px;
-        transition: 0.25s ease;
+        transition: .25s ease;
     }
 
     .about-card:hover {
         transform: translateY(-5px);
-        border-color: var(--primary);
-        box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+        border-color: #9333ea;
+        box-shadow: 0 12px 28px rgba(126,34,206,.17);
     }
 
     .about-card-icon {
@@ -123,22 +142,27 @@
         align-items: center;
         justify-content: center;
         border-radius: 14px;
-        background: rgba(151,220,115,0.12);
+        background: rgba(147,51,234,.16);
+        border: 1px solid rgba(192,132,252,.2);
         font-size: 27px;
         margin-bottom: 18px;
     }
 
     .about-card h2 {
-        color: var(--primary);
-        font-size: 21px;
+        color: #c084fc;
+        font-family: 'Outfit', sans-serif;
+        font-size: 20px;
+        line-height: 1.35;
         margin-bottom: 13px;
-        font-weight: 800;
+        font-weight: 700;
     }
 
     .about-card p {
-        color: var(--muted);
-        line-height: 1.8;
+        color: #aaa3b8;
+        font-family: 'Inter', sans-serif;
+        line-height: 1.75;
         font-size: 14px;
+        font-weight: 400;
         margin: 0;
     }
 
@@ -147,21 +171,29 @@
     .about-cta {
         text-align: center;
         margin-top: 65px;
-        padding: 55px 25px;
-        background: linear-gradient(135deg, #172219, #26372a);
-        border: 1px solid var(--border);
+        padding: 65px 25px;
+        background:
+            radial-gradient(ellipse at 50% 0%, rgba(168,85,247,.25), transparent 65%),
+            linear-gradient(135deg, #171126, #28163d);
+        border: 1px solid rgba(192,132,252,.3);
         border-radius: 20px;
+        box-shadow: 0 18px 45px rgba(0,0,0,.2);
     }
 
     .about-cta h2 {
-        color: var(--primary);
+        color: #ffffff;
+        font-family: 'Outfit', sans-serif;
         font-size: clamp(25px, 3vw, 34px);
+        line-height: 1.25;
         margin-bottom: 15px;
-        font-weight: 800;
+        font-weight: 700;
     }
 
     .about-cta p {
-        color: #c1cbbf;
+        color: #d0c5df;
+        font-family: 'Inter', sans-serif;
+        font-size: 15px;
+        font-weight: 400;
         line-height: 1.8;
         max-width: 600px;
         margin: auto;
@@ -171,17 +203,22 @@
         display: inline-block;
         margin-top: 25px;
         padding: 14px 28px;
-        background: var(--primary);
-        color: #101411;
+        background: linear-gradient(135deg, #c084fc, #9333ea);
+        color: #ffffff;
         text-decoration: none;
         border-radius: 9px;
-        font-weight: 800;
-        transition: 0.25s ease;
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        line-height: 1.4;
+        font-weight: 700;
+        transition: .25s ease;
+        box-shadow: 0 8px 24px rgba(147,51,234,.25);
     }
 
     .about-cta a:hover {
         transform: translateY(-4px);
-        background: var(--primary-dark);
+        background: #7e22ce;
+        box-shadow: 0 12px 28px rgba(147,51,234,.35);
     }
 
     /* RESPONSIVE */
@@ -247,7 +284,7 @@
 
         .about-cta {
             margin-top: 45px;
-            padding: 40px 20px;
+            padding: 45px 20px;
         }
     }
 </style>
@@ -283,7 +320,6 @@
 
     </section>
 
-
     <section class="about-intro">
 
         <span>WHO WE ARE</span>
@@ -298,71 +334,50 @@
 
     </section>
 
-
     <section class="about-content">
 
         <div class="about-card">
-
             <div class="about-card-icon">🎯</div>
-
             <h2>Our Purpose</h2>
-
             <p>
                 Our purpose is to make fitness management easier by
                 providing a platform where athletes can explore
                 training programs, view workout schedules and track
                 their fitness progress.
             </p>
-
         </div>
 
-
         <div class="about-card">
-
             <div class="about-card-icon">🚀</div>
-
             <h2>Our Mission</h2>
-
             <p>
                 We aim to support a consistent fitness journey through
                 organized training information, coach guidance and
                 accessible fitness management features.
             </p>
-
         </div>
 
-
         <div class="about-card">
-
             <div class="about-card-icon">💪</div>
-
             <h2>For Athletes</h2>
-
             <p>
                 Athletes can explore training options, join available
                 fitness activities, maintain workout records and
                 view schedules assigned by their coaches.
             </p>
-
         </div>
 
-
         <div class="about-card">
-
             <div class="about-card-icon">🏆</div>
-
             <h2>For Coaches</h2>
-
             <p>
                 Coaches can manage workout schedules, connect with
                 athletes and review their fitness progress through
                 the platform.
             </p>
-
         </div>
 
     </section>
-
 
     <section class="about-cta">
 

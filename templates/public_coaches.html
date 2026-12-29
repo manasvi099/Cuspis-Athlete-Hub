@@ -10,6 +10,7 @@
         margin: auto;
         padding: 65px 6%;
         color: var(--text);
+        font-family: 'Inter', sans-serif;
     }
 
     .coaches-hero {
@@ -18,38 +19,46 @@
         margin-bottom: 45px;
         border-radius: 22px;
         background:
-            linear-gradient(135deg, rgba(12, 22, 16, .96), rgba(25, 45, 29, .88)),
+            linear-gradient(135deg, rgba(18, 10, 29, .96), rgba(48, 23, 70, .88)),
             url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=85')
             center/cover;
-        border: 1px solid var(--border);
+        border: 1px solid #49305f;
     }
 
     .coaches-label {
         display: inline-block;
-        color: var(--primary);
+        color: #c084fc;
+        font-family: 'Inter', sans-serif;
         font-size: 12px;
-        font-weight: 800;
+        font-weight: 700;
+        line-height: 1.5;
         letter-spacing: 2px;
         text-transform: uppercase;
         margin-bottom: 15px;
     }
 
     .coaches-hero h1 {
+        font-family: 'Outfit', sans-serif;
         font-size: clamp(32px, 5vw, 52px);
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.5px;
         margin: 0 0 15px;
         color: #ffffff;
     }
 
     .coaches-hero h1 span {
-        color: var(--primary);
+        color: #c084fc;
     }
 
     .coaches-hero p {
         max-width: 650px;
         margin: auto;
-        color: #d1d9d2;
-        line-height: 1.8;
+        color: #e2d8ed;
+        font-family: 'Inter', sans-serif;
         font-size: 15px;
+        font-weight: 400;
+        line-height: 1.8;
     }
 
     .coaches-grid {
@@ -61,8 +70,8 @@
     .coach-card {
         position: relative;
         overflow: hidden;
-        background: var(--surface);
-        border: 1px solid var(--border);
+        background: linear-gradient(145deg, #21182d, #15111e);
+        border: 1px solid #49305f;
         border-radius: 18px;
         padding: 28px;
         transition: transform .25s ease, border-color .25s ease;
@@ -75,12 +84,13 @@
         left: 0;
         width: 100%;
         height: 4px;
-        background: var(--primary);
+        background: linear-gradient(90deg, #7e22ce, #c084fc);
     }
 
     .coach-card:hover {
         transform: translateY(-7px);
-        border-color: var(--primary);
+        border-color: #a855f7;
+        box-shadow: 0 15px 35px rgba(168, 85, 247, .12);
     }
 
     .coach-avatar {
@@ -90,30 +100,38 @@
         align-items: center;
         justify-content: center;
         border-radius: 50%;
-        background: rgba(120, 220, 120, .12);
-        border: 1px solid var(--primary);
-        color: var(--primary);
+        background: rgba(168, 85, 247, .15);
+        border: 1px solid #a855f7;
+        color: #d8b4fe;
+        font-family: 'Outfit', sans-serif;
         font-size: 25px;
-        font-weight: 800;
+        font-weight: 700;
+        line-height: 1;
         margin-bottom: 22px;
     }
 
     .coach-card h2 {
-        color: var(--text);
+        color: #f8f5ff;
+        font-family: 'Outfit', sans-serif;
         font-size: 21px;
+        font-weight: 600;
         line-height: 1.4;
+        letter-spacing: -0.3px;
         margin: 0 0 10px;
         overflow-wrap: anywhere;
     }
 
     .coach-specialization {
         display: inline-block;
-        color: var(--primary);
-        background: rgba(120, 220, 120, .10);
+        color: #d8b4fe;
+        background: rgba(168, 85, 247, .13);
+        border: 1px solid rgba(168, 85, 247, .2);
         border-radius: 6px;
         padding: 7px 11px;
+        font-family: 'Inter', sans-serif;
         font-size: 13px;
-        font-weight: 700;
+        font-weight: 600;
+        line-height: 1.5;
         margin-bottom: 18px;
         overflow-wrap: anywhere;
     }
@@ -125,22 +143,27 @@
     }
 
     .coach-detail {
-        color: var(--muted);
+        color: #aaa0b8;
+        font-family: 'Inter', sans-serif;
         font-size: 13px;
+        font-weight: 400;
         line-height: 1.6;
         overflow-wrap: anywhere;
     }
 
     .coach-detail strong {
-        color: var(--text);
+        color: #eee7f7;
+        font-weight: 600;
     }
 
     .coach-bio {
-        border-top: 1px solid var(--border);
+        border-top: 1px solid #49305f;
         padding-top: 17px;
         margin-top: 15px;
-        color: var(--muted);
+        color: #aaa0b8;
+        font-family: 'Inter', sans-serif;
         font-size: 14px;
+        font-weight: 400;
         line-height: 1.8;
         overflow-wrap: anywhere;
     }
@@ -148,18 +171,25 @@
     .empty-state {
         text-align: center;
         padding: 55px 25px;
-        background: var(--surface);
-        border: 1px solid var(--border);
+        background: linear-gradient(145deg, #21182d, #15111e);
+        border: 1px solid #49305f;
         border-radius: 18px;
     }
 
     .empty-state h2 {
-        color: var(--primary);
+        color: #c084fc;
+        font-family: 'Outfit', sans-serif;
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 1.3;
         margin-bottom: 12px;
     }
 
     .empty-state p {
-        color: var(--muted);
+        color: #aaa0b8;
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
         line-height: 1.7;
     }
 
@@ -167,35 +197,47 @@
         text-align: center;
         margin-top: 55px;
         padding: 40px 20px;
-        border: 1px solid var(--border);
+        border: 1px solid #49305f;
         border-radius: 18px;
-        background: var(--surface);
+        background: linear-gradient(145deg, #21182d, #15111e);
     }
 
     .coach-cta h2 {
+        color: #f8f5ff;
+        font-family: 'Outfit', sans-serif;
         font-size: clamp(23px, 4vw, 32px);
+        font-weight: 600;
+        line-height: 1.3;
+        letter-spacing: -0.4px;
         margin-bottom: 12px;
     }
 
     .coach-cta p {
-        color: var(--muted);
+        color: #aaa0b8;
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
         line-height: 1.7;
         margin-bottom: 22px;
     }
 
     .coach-cta a {
         display: inline-block;
-        background: var(--primary);
-        color: #101411;
+        background: linear-gradient(135deg, #a855f7, #7e22ce);
+        color: #ffffff;
         padding: 14px 27px;
         border-radius: 8px;
         text-decoration: none;
-        font-weight: 800;
-        transition: transform .2s ease;
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.5;
+        transition: transform .2s ease, box-shadow .2s ease;
     }
 
     .coach-cta a:hover {
         transform: translateY(-3px);
+        box-shadow: 0 8px 22px rgba(168, 85, 247, .25);
     }
 
     @media (max-width: 900px) {
@@ -230,7 +272,6 @@
 </style>
 {% endblock %}
 
-
 {% block content %}
 
 <div class="coaches-page">
@@ -246,7 +287,6 @@
             your personal fitness goals.
         </p>
     </section>
-
 
     {% if coaches %}
 
@@ -315,7 +355,6 @@
         </div>
 
     {% endif %}
-
 
     <section class="coach-cta">
 

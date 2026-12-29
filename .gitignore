@@ -7,9 +7,11 @@ __pycache__/
 # Virtual Environment
 .venv/
 venv/
+env/
 
 # Django Database
 *.sqlite3
+db.sqlite3
 
 # Environment Variables and Secrets
 .env
@@ -32,3 +34,7 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Local Template Backups
+templates_backup_before_purple_fix/
+templates/coach/dashboard_backup.html

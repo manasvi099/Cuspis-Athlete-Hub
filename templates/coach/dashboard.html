@@ -5,170 +5,313 @@
 
 {% block extra_css %}
 <style>
-    .main-container {
-        max-width: 100%;
-        margin: 0;
+    .coach-dashboard {
+        width: 100%;
+        max-width: 1450px;
+        margin: 0 auto;
         padding: 42px 6%;
+        box-sizing: border-box;
+        color: var(--text);
+        font-family: 'Inter', sans-serif;
+        font-weight: 400;
+        line-height: 1.6;
     }
+
+    /* WELCOME BOX */
 
     .coach-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
         flex-wrap: wrap;
-        gap: 20px;
+        gap: 18px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
         margin-bottom: 35px;
+        padding: 25px;
+        background: linear-gradient(135deg, #21152e, #17101f);
+        border: 1px solid #49305f;
+        border-radius: 15px;
+        box-sizing: border-box;
+    }
+
+    .coach-header-content {
+        flex: 1 1 250px;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
     }
 
     .coach-header h1 {
-        color: var(--text);
-        font-size: clamp(27px, 4vw, 40px);
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
         margin: 0 0 10px;
+        padding: 0;
+        color: var(--text);
+        font-family: 'Outfit', sans-serif;
+        font-size: 28px !important;
+        line-height: 1.35 !important;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        box-sizing: border-box;
     }
 
     .coach-header h1 span {
-        color: var(--primary);
+        display: inline;
+        color: #c084fc;
+        font-family: 'Outfit', sans-serif;
+        font-size: 28px !important;
+        font-weight: 700;
+        line-height: 1.35 !important;
+        overflow-wrap: anywhere;
+        word-break: break-word;
     }
 
     .coach-header p {
-        color: var(--muted);
         margin: 0;
+        color: var(--muted);
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.6;
     }
 
     .coach-tag {
-        background: #202b1c;
-        color: var(--primary);
-        border: 1px solid #465b31;
+        flex-shrink: 0;
+        padding: 10px 16px;
+        border: 1px solid #49305f;
+        background: rgba(168, 85, 247, .13);
+        color: #d8b4fe;
         border-radius: 30px;
-        padding: 10px 17px;
-        font-size: 13px;
-        font-weight: bold;
-    }
-
-    .coach-section {
-        margin-bottom: 30px;
-    }
-
-    .section-title {
-        color: var(--text);
-        font-size: 22px;
-        margin: 0 0 18px;
-    }
-
-    .profile-panel {
-        background: linear-gradient(145deg, #202820, #171e18);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 27px;
-    }
-
-    .profile-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 15px;
-    }
-
-    .profile-item {
-        background: #111811;
-        border: 1px solid #303b2e;
-        border-radius: 11px;
-        padding: 17px;
-        min-width: 0;
-    }
-
-    .profile-item span {
-        display: block;
-        color: var(--muted);
+        font-family: 'Inter', sans-serif;
         font-size: 12px;
-        margin-bottom: 9px;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
+        font-weight: 700;
+        line-height: 1.5;
+        white-space: nowrap;
+        box-sizing: border-box;
     }
 
-    .profile-item strong {
+    /* SECTION HEADINGS */
+
+    .section-heading {
+        margin: 0 0 20px;
+        color: var(--text);
+        font-family: 'Outfit', sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1.3;
+    }
+
+    /* DASHBOARD GRID */
+
+    .coach-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+        width: 100%;
+    }
+
+    .coach-card {
+        min-width: 0;
+        padding: 25px;
+        background: var(--surface, #17131e);
+        border: 1px solid var(--border, #382b45);
+        border-radius: 16px;
+        box-sizing: border-box;
+        transition: transform .2s ease, border-color .2s ease;
+    }
+
+    .coach-card:hover {
+        transform: translateY(-3px);
+        border-color: #8b5cf6;
+    }
+
+    .card-heading {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .card-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        border-radius: 12px;
+        background: rgba(168, 85, 247, .15);
+        color: #c084fc;
+        font-size: 21px;
+    }
+
+    .card-heading h3 {
+        margin: 0;
+        color: var(--text);
+        font-family: 'Outfit', sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.3;
+    }
+
+    .profile-details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .detail-item {
+        min-width: 0;
+        padding: 13px;
+        background: rgba(139, 92, 246, .07);
+        border: 1px solid rgba(139, 92, 246, .15);
+        border-radius: 10px;
+        box-sizing: border-box;
+    }
+
+    .detail-label {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--muted);
+        font-family: 'Inter', sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.5;
+    }
+
+    .detail-value {
         display: block;
         color: var(--text);
-        font-size: 15px;
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.5;
         overflow-wrap: anywhere;
     }
 
-    .management-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-        gap: 20px;
+    .bio-box {
+        margin-top: 16px;
+        padding: 15px;
+        background: rgba(139, 92, 246, .07);
+        border: 1px solid rgba(139, 92, 246, .15);
+        border-radius: 10px;
     }
 
-    .management-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 27px;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .management-card:hover {
-        transform: translateY(-4px);
-        border-color: var(--primary);
-    }
-
-    .management-icon {
-        width: 48px;
-        height: 48px;
-        display: grid;
-        place-items: center;
-        background: #29351f;
-        color: var(--primary);
-        border-radius: 13px;
-        font-size: 23px;
-        margin-bottom: 18px;
-    }
-
-    .management-card h3 {
+    .bio-box p {
+        margin: 7px 0 0;
         color: var(--text);
-        font-size: 18px;
-        margin: 0 0 10px;
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
     }
 
-    .management-card p {
-        color: var(--muted);
-        font-size: 14px;
-        line-height: 1.7;
+    /* ACTION CARDS */
+
+    .action-description {
         margin: 0 0 22px;
-        flex-grow: 1;
+        color: var(--muted);
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.7;
     }
 
     .action-button {
-        display: inline-block;
-        background: var(--primary);
-        color: #11180c;
-        padding: 12px 17px;
-        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 18px;
+        border: 1px solid #8b5cf6;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #7c3aed, #9333ea);
+        color: #ffffff;
+        font-family: 'Inter', sans-serif;
         font-size: 13px;
-        font-weight: bold;
-        transition: 0.2s;
+        font-weight: 700;
+        line-height: 1.5;
+        text-decoration: none;
+        transition: .2s ease;
+        box-sizing: border-box;
     }
 
     .action-button:hover {
-        background: var(--primary-dark);
-        color: #11180c;
+        background: linear-gradient(135deg, #6d28d9, #7e22ce);
+        transform: translateY(-2px);
     }
 
-    @media(max-width: 600px) {
-        .main-container {
+    .coach-messages {
+        margin-bottom: 22px;
+    }
+
+    .coach-message {
+        padding: 13px 16px;
+        margin-bottom: 10px;
+        border: 1px solid #49305f;
+        border-radius: 9px;
+        background: rgba(168, 85, 247, .12);
+        color: var(--text);
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+        .coach-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .coach-dashboard {
             padding: 25px 15px;
         }
 
-        .profile-panel,
-        .management-card {
+        .coach-header {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 20px;
+            gap: 14px;
+        }
+
+        .coach-header-content {
+            flex: 1 1 auto;
+            width: 100%;
+        }
+
+        .coach-header h1,
+        .coach-header h1 span {
+            font-size: 25px !important;
+            line-height: 1.35 !important;
+        }
+
+        .coach-tag {
+            white-space: normal;
+        }
+
+        .coach-card {
             padding: 20px;
         }
 
-        .profile-grid,
-        .management-grid {
+        .profile-details {
             grid-template-columns: 1fr;
+        }
+
+        .section-heading {
+            font-size: 20px;
+        }
+
+        .action-button {
+            width: 100%;
+            text-align: center;
         }
     }
 </style>
@@ -176,84 +319,126 @@
 
 {% block content %}
 
-<section class="coach-header">
-    <div>
-        <h1>Welcome, <span>Coach {{ request.user.first_name|default:request.user.username }}</span></h1>
-        <p>Manage your coaching activities and athlete development.</p>
+<main class="coach-dashboard">
+
+    {% if messages %}
+    <div class="coach-messages">
+        {% for message in messages %}
+        <div class="coach-message">{{ message }}</div>
+        {% endfor %}
     </div>
+    {% endif %}
 
-    <div class="coach-tag">COACH ACCOUNT</div>
-</section>
-
-<section class="coach-section">
-    <h2 class="section-title">My Professional Profile</h2>
-
-    <div class="profile-panel">
-        <div class="profile-grid">
-
-            <div class="profile-item">
-                <span>Username</span>
-                <strong>{{ request.user.username }}</strong>
-            </div>
-
-            <div class="profile-item">
-                <span>Phone</span>
-                <strong>{{ user_profile.phone|default:"Not provided" }}</strong>
-            </div>
-
-            <div class="profile-item">
-                <span>Specialization</span>
-                <strong>{{ coach.specialization|default:"Not provided" }}</strong>
-            </div>
-
-            <div class="profile-item">
-                <span>Experience</span>
-                <strong>{{ coach.experience_years|default:"Not provided" }}{% if coach.experience_years %} years{% endif %}</strong>
-            </div>
-
-            <div class="profile-item">
-                <span>Qualification</span>
-                <strong>{{ coach.qualification|default:"Not provided" }}</strong>
-            </div>
-
-            <div class="profile-item">
-                <span>Certification</span>
-                <strong>{{ coach.certification|default:"Not provided" }}</strong>
-            </div>
-
-            <div class="profile-item">
-                <span>Professional Bio</span>
-                <strong>{{ coach.bio|default:"No bio added yet." }}</strong>
-            </div>
-
+    <!-- WELCOME BOX -->
+    <section class="coach-header">
+        <div class="coach-header-content">
+            <h1>
+                Welcome,
+                <span>Coach {{ request.user.first_name|default:request.user.username }}</span>
+            </h1>
+            <p>Manage your coaching activities and athlete development.</p>
         </div>
-    </div>
-</section>
 
-<section class="coach-section">
-    <h2 class="section-title">Coaching Management</h2>
+        <div class="coach-tag">COACH ACCOUNT</div>
+    </section>
 
-    <div class="management-grid">
+    <h2 class="section-heading">Your Dashboard</h2>
 
-        <div class="management-card">
-            <div class="management-icon">⌁</div>
-            <h3>Workout Schedule Management</h3>
-            <p>Create workout schedules, assign workouts to athletes and manage their training activities.</p>
-            <a href="{% url 'workout_schedule' %}" class="action-button">
-                Manage Schedules →
+    <div class="coach-grid">
+
+        <!-- COACH PROFILE -->
+        <section class="coach-card">
+            <div class="card-heading">
+                <div class="card-icon">👤</div>
+                <h3>Coach Profile</h3>
+            </div>
+
+            <div class="profile-details">
+
+                <div class="detail-item">
+                    <span class="detail-label">Username</span>
+                    <span class="detail-value">{{ request.user.username }}</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Phone Number</span>
+                    <span class="detail-value">
+                        {{ user_profile.phone|default:"Not provided" }}
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Specialization</span>
+                    <span class="detail-value">
+                        {{ coach.specialization|default:"Not provided" }}
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Experience</span>
+                    <span class="detail-value">
+                        {{ coach.experience_years|default:"0" }} Years
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Qualification</span>
+                    <span class="detail-value">
+                        {{ coach.qualification|default:"Not provided" }}
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Certification</span>
+                    <span class="detail-value">
+                        {{ coach.certification|default:"Not provided" }}
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="bio-box">
+                <span class="detail-label">About Me</span>
+                <p>{{ coach.bio|default:"No bio added yet." }}</p>
+            </div>
+        </section>
+
+        <!-- WORKOUT SCHEDULE -->
+        <section class="coach-card">
+            <div class="card-heading">
+                <div class="card-icon">📅</div>
+                <h3>Workout Schedule Management</h3>
+            </div>
+
+            <p class="action-description">
+                Create and manage workout schedules for your athletes.
+                Organize their training activities and help them maintain
+                a consistent fitness routine.
+            </p>
+
+            <a href="/coach/workout-schedule/" class="action-button">
+                Manage Workout Schedules →
             </a>
-        </div>
+        </section>
 
-        <div class="management-card">
-            <div class="management-icon">↗</div>
-            <h3>Athlete Progress Tracking</h3>
-            <p>Monitor athlete fitness records, workout duration, weight and calories burned.</p>
+        <!-- ATHLETE PROGRESS -->
+        <section class="coach-card">
+            <div class="card-heading">
+                <div class="card-icon">📊</div>
+                <h3>Athlete Progress Tracking</h3>
+            </div>
+
+            <p class="action-description">
+                Monitor athlete development, review their fitness progress
+                and track their training performance.
+            </p>
+
             <a href="{% url 'athlete_progress' %}" class="action-button">
-                View Progress →
+                View Athlete Progress →
             </a>
-        </div>
+        </section>
 
     </div>
-</section>
 
+</main>
 {% endblock %}

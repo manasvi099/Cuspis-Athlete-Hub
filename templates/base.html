@@ -8,76 +8,134 @@
 
     <title>{% block title %}Cuspis Athlete Hub{% endblock %}</title>
 
-    <!-- Professional Google Fonts -->
+    <meta name="description" content="Cuspis Athlete Hub - Your complete athlete and fitness management platform.">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
 
     <style>
+        :root {
+            --background: #090710;
+            --surface: #15111f;
+            --surface-light: #20192d;
+            --surface-hover: #2b203c;
+
+            --primary: #a855f7;
+            --primary-dark: #7e22ce;
+            --primary-light: #d8b4fe;
+
+            --text: #f8f5ff;
+            --muted: #aaa0ba;
+            --border: rgba(192, 132, 252, 0.20);
+
+            --success: #a855f7;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+
+            --radius: 16px;
+        }
+
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'Outfit', sans-serif;
-        }
-
-        .navbar {
-            min-height: 82px;
-            padding: 14px 5%;
+            min-height: 100vh;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 24px;
-            background: rgba(13, 19, 15, 0.97);
-            border-bottom: 1px solid rgba(183, 243, 74, 0.12);
+            flex-direction: column;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(
+                    ellipse at 10% 0%,
+                    rgba(126, 34, 206, 0.15),
+                    transparent 35%
+                ),
+                radial-gradient(
+                    ellipse at 90% 20%,
+                    rgba(168, 85, 247, 0.08),
+                    transparent 30%
+                ),
+                var(--background);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit;
+        }
+
+        /* NAVBAR */
+
+        .site-navbar {
             position: sticky;
             top: 0;
             z-index: 1000;
+            width: 100%;
+            background: rgba(12, 10, 19, 0.96);
             backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar-inner {
+            max-width: 1500px;
+            min-height: 76px;
+            margin: auto;
+            padding: 12px 4%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
         }
 
         .brand {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 12px;
-            text-decoration: none;
             flex-shrink: 0;
         }
 
         .brand-icon {
             width: 43px;
             height: 43px;
+            display: grid;
+            place-items: center;
             border-radius: 13px;
-            background: var(--primary);
-            color: #101411;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            color: white;
             font-family: 'Outfit', sans-serif;
-            font-size: 22px;
+            font-size: 23px;
             font-weight: 800;
-            box-shadow: 0 5px 20px rgba(183, 243, 74, 0.17);
+            background: linear-gradient(135deg, #c084fc, #7e22ce);
+            box-shadow: 0 5px 22px rgba(168, 85, 247, 0.3);
         }
 
         .brand-name {
-            color: #f5f7f3;
             font-family: 'Outfit', sans-serif;
-            font-size: 19px;
+            font-size: 21px;
             font-weight: 800;
-            letter-spacing: 1px;
+            letter-spacing: -0.5px;
+            color: var(--text);
             white-space: nowrap;
         }
 
         .brand-name span {
-            color: var(--primary);
+            color: var(--primary-light);
         }
 
         .nav-links {
@@ -85,185 +143,266 @@
             align-items: center;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 5px;
+            gap: 13px;
+            min-width: 0;
         }
 
-        .navbar .nav-links a {
-            color: #c5cec3;
-            text-decoration: none;
+        .nav-links a {
+            color: #c5bfd2;
             font-size: 12px;
             font-weight: 600;
-            padding: 11px 13px;
-            border-radius: 9px;
-            display: inline-block;
-            transition: all 0.25s ease;
+            transition: color 0.2s ease;
+            white-space: nowrap;
         }
 
-        .navbar .nav-links a:not(.register-link):hover {
-            background: rgba(183, 243, 74, 0.10);
-            color: var(--primary);
+        .nav-links a:hover {
+            color: var(--primary-light);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            padding: 9px 17px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-login {
+            color: #e9ddfa;
+            border: 1px solid var(--border);
+        }
+
+        .nav-login:hover {
+            background: var(--surface-light);
+            color: white;
+        }
+
+        .nav-register {
+            color: white;
+            background: linear-gradient(135deg, #a855f7, #7e22ce);
+            box-shadow: 0 5px 18px rgba(168, 85, 247, 0.22);
+        }
+
+        .nav-register:hover {
+            color: white;
             transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(168, 85, 247, 0.35);
         }
 
-        .navbar .nav-links a.register-link {
-            background: var(--primary);
-            color: #101411;
-            padding: 11px 19px;
-            border-radius: 9px;
-            font-weight: 800;
-            box-shadow: 0 5px 16px rgba(183, 243, 74, 0.15);
+        .menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            color: white;
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 22px;
+            cursor: pointer;
         }
 
-        .navbar .nav-links a.register-link:hover {
-            background: #d0ff75;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 22px rgba(183, 243, 74, 0.25);
-        }
+        /* MAIN CONTENT */
 
         .main-container {
             width: 100%;
-            max-width: 1280px;
-            min-height: 75vh;
-            margin: 30px auto;
-            padding: 24px;
+            flex: 1;
         }
 
-        .messages {
-            max-width: 1200px;
-            margin: 18px auto;
-            padding: 0 24px;
+        /* DJANGO MESSAGES */
+
+        .messages-container {
+            width: min(1100px, 90%);
+            margin: 20px auto 0;
         }
 
         .message {
-            background: #202d1d;
-            color: #d6f5b0;
-            border: 1px solid #425b30;
-            border-radius: 12px;
-            padding: 15px 20px;
             margin-bottom: 12px;
+            padding: 13px 17px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--surface);
+            color: var(--text);
             font-size: 14px;
-            font-weight: 500;
         }
 
-        footer {
-            padding: 38px 20px 25px;
-            text-align: center;
-            font-size: 13px;
+        .message.success {
+            color: #e9d5ff;
+            background: rgba(168, 85, 247, 0.13);
+            border-color: rgba(168, 85, 247, 0.35);
+        }
+
+        .message.error {
+            color: #fecaca;
+            background: rgba(239, 68, 68, 0.12);
+            border-color: rgba(239, 68, 68, 0.35);
+        }
+
+        .message.warning {
+            color: #fde68a;
+            background: rgba(245, 158, 11, 0.12);
+            border-color: rgba(245, 158, 11, 0.35);
+        }
+
+        .message.info {
+            color: #ddd6fe;
+            background: rgba(139, 92, 246, 0.12);
+            border-color: rgba(139, 92, 246, 0.35);
+        }
+
+        /* FOOTER */
+
+        .site-footer {
+            margin-top: auto;
+            padding: 35px 5% 22px;
+            background: #0d0a14;
             border-top: 1px solid var(--border);
-            color: var(--muted);
-            background: #0b100d;
+        }
+
+        .footer-inner {
+            max-width: 1250px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
         }
 
         .footer-brand {
             font-family: 'Outfit', sans-serif;
             font-size: 19px;
             font-weight: 800;
-            color: #f5f7f3;
-            letter-spacing: 1px;
-            margin-bottom: 18px;
         }
 
         .footer-brand span {
-            color: var(--primary);
+            color: var(--primary-light);
+        }
+
+        .footer-description {
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 12px;
         }
 
         .footer-links {
             display: flex;
-            justify-content: center;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 20px;
+            gap: 18px;
         }
 
         .footer-links a {
             color: var(--muted);
-            text-decoration: none;
-            padding: 9px 14px;
-            border-radius: 8px;
-            font-weight: 500;
-            transition: all 0.25s ease;
+            font-size: 12px;
+            transition: color 0.2s ease;
         }
 
         .footer-links a:hover {
-            background: rgba(183, 243, 74, 0.10);
-            color: var(--primary);
-            transform: translateY(-2px);
+            color: var(--primary-light);
         }
 
-        .footer-line {
-            max-width: 850px;
-            margin: 0 auto 18px;
-            border: none;
+        .footer-bottom {
+            max-width: 1250px;
+            margin: 25px auto 0;
+            padding-top: 17px;
             border-top: 1px solid var(--border);
+            color: #777184;
+            font-size: 11px;
+            text-align: center;
         }
 
-        footer p {
-            margin: 0;
-            line-height: 1.7;
-        }
+        /* RESPONSIVE NAVIGATION */
 
-        @media (max-width: 1050px) {
-            .navbar {
-                flex-direction: column;
-                justify-content: center;
-                padding: 16px 20px;
-                gap: 14px;
+        @media (max-width: 1150px) {
+            .navbar-inner {
+                flex-wrap: wrap;
             }
 
             .nav-links {
-                max-width: 100%;
+                gap: 12px;
             }
         }
 
-        @media (max-width: 600px) {
-            .navbar {
-                padding: 15px 10px;
-                gap: 12px;
+        @media (max-width: 850px) {
+            .navbar-inner {
+                min-height: 68px;
+                flex-wrap: wrap;
+            }
+
+            .menu-toggle {
+                display: block;
+                margin-left: auto;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                order: 3;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 8px 0;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 12px 10px;
+                border-bottom: 1px solid var(--border);
+                font-size: 14px;
+                white-space: normal;
+            }
+
+            .nav-actions {
+                order: 2;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .navbar-inner {
+                padding: 11px 4%;
+                gap: 10px;
             }
 
             .brand-name {
-                font-size: 17px;
+                font-size: 18px;
             }
 
             .brand-icon {
-                width: 39px;
-                height: 39px;
+                width: 38px;
+                height: 38px;
+                font-size: 20px;
             }
 
-            .nav-links {
-                gap: 4px;
+            .nav-actions {
                 width: 100%;
+                order: 4;
             }
 
-            .navbar .nav-links a {
-                font-size: 11px;
-                padding: 9px 10px;
+            .nav-actions .nav-btn {
+                flex: 1;
             }
 
-            .navbar .nav-links a.register-link {
-                padding: 9px 13px;
-            }
-
-            .main-container {
-                padding: 12px;
-                margin: 15px auto;
-            }
-
-            .messages {
-                padding: 0 12px;
-            }
-
-            footer {
-                padding: 28px 12px 20px;
+            .footer-inner {
+                flex-direction: column;
+                align-items: flex-start;
             }
 
             .footer-links {
-                gap: 4px;
-            }
-
-            .footer-links a {
-                font-size: 12px;
-                padding: 8px 10px;
+                gap: 13px;
             }
         }
 
@@ -278,114 +417,167 @@
         }
     </style>
 
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=5">
+
     {% block extra_css %}{% endblock %}
 </head>
 
 <body>
 
-    <nav class="navbar">
+<header class="site-navbar">
+    <div class="navbar-inner">
 
         <a href="{% url 'home' %}" class="brand">
-            <div class="brand-icon">C</div>
-            <div class="brand-name">
+            <span class="brand-icon">C</span>
+            <span class="brand-name">
                 CUSPIS <span>ATHLETE HUB</span>
-            </div>
+            </span>
         </a>
 
-        <div class="nav-links">
+        <button class="menu-toggle"
+                type="button"
+                id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+            ☰
+        </button>
 
-            <a href="{% url 'home' %}">Home</a>
+        <nav class="nav-links" id="navLinks">
 
-            <a href="{% url 'about' %}">About</a>
+            {% if request.user.is_authenticated %}
 
-            <a href="{% url 'public_training_programs' %}">
-                Training Programs
-            </a>
+                {% if request.user.is_superuser or request.user.is_staff %}
 
-            <a href="{% url 'public_fitness_classes' %}">
-                Fitness Classes
-            </a>
-
-            <a href="{% url 'public_coaches' %}">Coaches</a>
-
-            <a href="{% url 'contact' %}">Contact</a>
-
-            {% if user.is_authenticated %}
-
-                {% if user.is_superuser %}
+                    <a href="{% url 'home' %}">Home</a>
                     <a href="{% url 'admin:index' %}">Admin Panel</a>
-                {% endif %}
 
-                <a href="{% url 'logout' %}">Logout</a>
+                {% elif request.user.userprofile.role == 'ATHLETE' %}
+
+                    <a href="{% url 'home' %}">Home</a>
+                    <a href="{% url 'athlete_dashboard' %}">Dashboard</a>
+                    <a href="{% url 'training_programs' %}">Training Programs</a>
+                    <a href="{% url 'fitness_classes' %}">Fitness Classes</a>
+                    <a href="{% url 'fitness_records' %}">Fitness Records</a>
+                    <a href="{% url 'my_workout_schedules' %}">Workout Schedules</a>
+                    <a href="{% url 'membership_plans' %}">Membership Plans</a>
+                    <a href="{% url 'my_memberships' %}">My Memberships</a>
+
+                {% elif request.user.userprofile.role == 'COACH' %}
+
+                    <a href="{% url 'home' %}">Home</a>
+                    <a href="{% url 'coach_dashboard' %}">Dashboard</a>
+                    <a href="{% url 'workout_schedule' %}">Workout Schedule</a>
+                    <a href="{% url 'athlete_progress' %}">Athlete Progress</a>
+
+                {% endif %}
 
             {% else %}
 
-                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'about' %}">About</a>
+                <a href="{% url 'public_training_programs' %}">Programs</a>
+                <a href="{% url 'public_fitness_classes' %}">Classes</a>
+                <a href="{% url 'public_coaches' %}">Coaches</a>
+                <a href="{% url 'contact' %}">Contact</a>
 
-                <a href="{% url 'register' %}" class="register-link">
-                    Register
+            {% endif %}
+
+        </nav>
+
+        <div class="nav-actions">
+
+            {% if request.user.is_authenticated %}
+
+                <a href="{% url 'logout' %}" class="nav-btn nav-login">
+                    Logout
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'login' %}" class="nav-btn nav-login">
+                    Login
+                </a>
+
+                <a href="{% url 'register' %}" class="nav-btn nav-register">
+                    Get Started
                 </a>
 
             {% endif %}
 
         </div>
 
-    </nav>
+    </div>
+</header>
 
-    {% if messages %}
-    <div class="messages">
+{% if messages %}
+    <div class="messages-container">
         {% for message in messages %}
-        <div class="message">
-            {{ message }}
-        </div>
+            <div class="message {{ message.tags }}">
+                {{ message }}
+            </div>
         {% endfor %}
     </div>
-    {% endif %}
+{% endif %}
 
-    <main class="main-container">
-        {% block content %}
-        {% endblock %}
-    </main>
+<main class="main-container">
+    {% block content %}{% endblock %}
+</main>
 
-    <footer>
+<footer class="site-footer">
 
-        <div class="footer-brand">
-            CUSPIS <span>ATHLETE HUB</span>
+    <div class="footer-inner">
+
+        <div>
+            <div class="footer-brand">
+                CUSPIS <span>ATHLETE HUB</span>
+            </div>
+
+            <p class="footer-description">
+                Train smarter. Track progress. Achieve more.
+            </p>
         </div>
 
         <div class="footer-links">
-
             <a href="{% url 'home' %}">Home</a>
-
             <a href="{% url 'about' %}">About</a>
-
-            <a href="{% url 'public_training_programs' %}">
-                Training Programs
-            </a>
-
-            <a href="{% url 'public_fitness_classes' %}">
-                Fitness Classes
-            </a>
-
+            <a href="{% url 'public_training_programs' %}">Programs</a>
+            <a href="{% url 'public_fitness_classes' %}">Classes</a>
             <a href="{% url 'public_coaches' %}">Coaches</a>
-
             <a href="{% url 'contact' %}">Contact</a>
-
         </div>
 
-        <hr class="footer-line">
+    </div>
 
-        <p>
-            &copy; 2026 Cuspis Athlete Hub. All Rights Reserved.
-        </p>
+    <div class="footer-bottom">
+        &copy; 2026 Cuspis Athlete Hub. All rights reserved.
+    </div>
 
-        <p>
-            Built for Fitness. Designed for Progress.
-        </p>
+</footer>
 
-    </footer>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
 
-    {% block extra_js %}{% endblock %}
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        if (menuToggle && navLinks) {
+
+            menuToggle.addEventListener("click", function () {
+
+                navLinks.classList.toggle("show");
+
+                const expanded = navLinks.classList.contains("show");
+
+                menuToggle.setAttribute("aria-expanded", expanded);
+
+            });
+
+        }
+
+    });
+</script>
+
+{% block extra_js %}{% endblock %}
 
 </body>
 </html>

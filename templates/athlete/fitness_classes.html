@@ -5,34 +5,46 @@
 
 {% block extra_css %}
 <style>
-    .main-container {
-        max-width: 100%;
-        margin: 0;
-        padding: 40px 6%;
-    }
-
     .classes-container {
+        width: 100%;
         max-width: 1200px;
-        margin: auto;
+        margin: 25px auto;
+        padding: 55px 7%;
+        color: var(--text);
+        font-family: 'Inter', sans-serif;
+        box-sizing: border-box;
     }
 
     .page-heading {
-        margin-bottom: 32px;
+        margin: 0 0 45px;
+        padding: 15px 12px 20px;
+        box-sizing: border-box;
     }
 
     .page-heading h1 {
         color: var(--text);
+        font-family: 'Outfit', sans-serif;
         font-size: clamp(27px, 4vw, 38px);
-        margin: 0 0 10px;
+        font-weight: 700;
+        line-height: 1.5;
+        margin: 0 0 18px;
+        padding: 4px 0;
     }
 
     .page-heading h1 span {
         color: var(--primary);
+        font-family: 'Outfit', sans-serif;
+        font-weight: 700;
     }
 
     .subtitle {
         color: var(--muted);
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.9;
         margin: 0;
+        padding: 3px 0;
     }
 
     .class-grid {
@@ -49,6 +61,7 @@
         display: flex;
         flex-direction: column;
         transition: transform 0.2s, border-color 0.2s;
+        min-width: 0;
     }
 
     .class-card:hover {
@@ -61,8 +74,9 @@
         height: 46px;
         display: grid;
         place-items: center;
-        background: #29351f;
+        background: rgba(168, 85, 247, 0.14);
         color: var(--primary);
+        border: 1px solid var(--border);
         border-radius: 12px;
         font-size: 22px;
         margin-bottom: 17px;
@@ -70,14 +84,20 @@
 
     .class-card h2 {
         color: var(--text);
+        font-family: 'Outfit', sans-serif;
         font-size: 19px;
+        font-weight: 600;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
         margin: 0 0 12px;
     }
 
     .description {
         color: var(--muted);
+        font-family: 'Inter', sans-serif;
         line-height: 1.7;
         font-size: 14px;
+        font-weight: 400;
         margin: 0 0 18px;
     }
 
@@ -92,12 +112,16 @@
         justify-content: space-between;
         gap: 12px;
         color: var(--muted);
+        font-family: 'Inter', sans-serif;
         font-size: 13px;
+        font-weight: 400;
+        line-height: 1.6;
         margin: 10px 0;
     }
 
     .details strong {
         color: var(--text);
+        font-weight: 600;
         text-align: right;
     }
 
@@ -107,13 +131,15 @@
 
     .class-card button {
         background: var(--primary);
-        color: #11180c;
+        color: #ffffff;
         border: none;
         padding: 13px 18px;
         border-radius: 8px;
         cursor: pointer;
+        font-family: 'Inter', sans-serif;
         font-size: 14px;
-        font-weight: bold;
+        font-weight: 600;
+        line-height: 1.5;
         width: 100%;
         transition: 0.2s;
     }
@@ -127,20 +153,22 @@
         padding: 12px;
         text-align: center;
         border-radius: 8px;
+        font-family: 'Inter', sans-serif;
         font-size: 13px;
-        font-weight: bold;
+        font-weight: 600;
+        line-height: 1.5;
     }
 
     .booked {
-        background: #202b1c;
-        border: 1px solid #465b31;
+        background: rgba(168, 85, 247, 0.12);
+        border: 1px solid var(--border);
         color: var(--primary);
     }
 
     .full {
-        background: #30251c;
-        border: 1px solid #63452d;
-        color: #e9b27c;
+        background: rgba(234, 179, 8, 0.10);
+        border: 1px solid rgba(234, 179, 8, 0.35);
+        color: #eab308;
     }
 
     .empty {
@@ -151,12 +179,34 @@
         color: var(--muted);
         text-align: center;
         grid-column: 1 / -1;
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .empty h2,
+    .empty h3 {
+        color: var(--text);
+        font-family: 'Outfit', sans-serif;
+        font-weight: 600;
+        line-height: 1.4;
+        margin-top: 0;
+    }
+
+    .empty p {
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.7;
     }
 
     .section-title {
         margin: 42px 0 20px;
         color: var(--text);
+        font-family: 'Outfit', sans-serif;
         font-size: 23px;
+        font-weight: 600;
+        line-height: 1.4;
     }
 
     .my-booking {
@@ -165,17 +215,26 @@
 
     .my-booking p {
         color: var(--muted);
+        font-family: 'Inter', sans-serif;
         font-size: 14px;
+        font-weight: 400;
+        line-height: 1.7;
         margin: 8px 0;
     }
 
     .my-booking strong {
         color: var(--primary);
+        font-weight: 600;
     }
 
     @media(max-width: 600px) {
-        .main-container {
-            padding: 25px 15px;
+        .classes-container {
+            padding: 35px 22px;
+            margin: 15px auto;
+        }
+
+        .page-heading {
+            padding: 12px 5px 18px;
         }
 
         .class-grid {

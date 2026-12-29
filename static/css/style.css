@@ -1,39 +1,93 @@
-/* =================================
+
+/* =========================================================
    CUSPIS ATHLETE HUB
-   Premium Athletic Theme
-================================= */
+   PREMIUM FITNESS PURPLE DESIGN SYSTEM
+   Global Responsive Stylesheet
+========================================================= */
 
 :root {
-    --primary: #b7f34a;
-    --primary-dark: #91c92f;
-    --background: #101411;
-    --surface: #191f1a;
-    --surface-light: #222a23;
-    --text: #f4f6f0;
-    --muted: #a5afa2;
-    --border: #303a30;
+    color-scheme: dark;
+
+    /* Brand */
+    --primary: #a855f7;
+    --primary-dark: #7e22ce;
+    --primary-light: #d8b4fe;
+    --primary-soft: rgba(168, 85, 247, 0.14);
+
+    /* Backgrounds */
+    --background: #090710;
+    --surface: #15111f;
+    --surface-light: #20192d;
+    --surface-hover: #2b203c;
+
+    /* Text */
+    --text: #f8f5ff;
+    --muted: #aaa0ba;
+
+    /* Borders and states */
+    --border: #382b49;
+    --success: #a855f7;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+
+    /* Effects */
     --radius: 14px;
+    --shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+    --purple-glow: 0 0 25px rgba(168, 85, 247, 0.18);
 }
+
+/* =========================
+   RESET AND BASE
+========================= */
 
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background: var(--background);
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    background:
+        radial-gradient(
+            ellipse at 15% 0%,
+            rgba(126, 34, 206, 0.13),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 90% 30%,
+            rgba(168, 85, 247, 0.07),
+            transparent 32%
+        ),
+        var(--background);
     color: var(--text);
-    line-height: 1.6;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+    color: var(--text);
+    line-height: 1.25;
+    letter-spacing: -0.4px;
+}
+
+p {
+    color: var(--muted);
 }
 
 a {
-    color: var(--primary);
+    color: var(--primary-light);
     text-decoration: none;
+    transition: color 0.2s ease, background 0.2s ease;
 }
 
 a:hover {
-    color: white;
+    color: #e9d5ff;
 }
 
 button,
@@ -43,78 +97,517 @@ textarea {
     font: inherit;
 }
 
+/* =========================
+   BUTTONS
+========================= */
+
 button,
-.btn {
-    background: var(--primary);
-    color: #11180c;
-    border: none;
-    border-radius: 9px;
-    padding: 12px 20px;
-    font-weight: bold;
+.btn,
+input[type="submit"],
+.login-btn,
+.register-btn,
+.action-button,
+.create-button,
+.register-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #a855f7, #7e22ce);
+    color: #ffffff;
+    border: 1px solid rgba(216, 180, 254, 0.2);
+    border-radius: 10px;
+    padding: 12px 21px;
+    font-weight: 700;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
 }
 
 button:hover,
-.btn:hover {
-    background: var(--primary-dark);
-    transform: translateY(-1px);
+.btn:hover,
+input[type="submit"]:hover,
+.login-btn:hover,
+.register-btn:hover,
+.action-button:hover,
+.create-button:hover {
+    color: #ffffff;
+    background: linear-gradient(135deg, #c084fc, #9333ea);
+    transform: translateY(-2px);
+    box-shadow: 0 9px 25px rgba(168, 85, 247, 0.25);
 }
+
+button:disabled,
+input[type="submit"]:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--primary-light);
+    outline-offset: 3px;
+}
+
+/* =========================
+   FORMS
+========================= */
 
 input,
 select,
 textarea {
     width: 100%;
+    max-width: 100%;
     padding: 12px 14px;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    background: var(--surface);
     color: var(--text);
+    background: #100d18;
+    border: 1px solid var(--border);
+    border-radius: 10px;
     outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #766c84;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
     border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.13);
 }
 
-.card {
+input[type="checkbox"],
+input[type="radio"] {
+    width: auto;
+    accent-color: var(--primary);
+}
+
+option {
     background: var(--surface);
+    color: var(--text);
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card,
+.feature-card,
+.about-card,
+.coach-card,
+.class-card,
+.program-card,
+.profile-card,
+.activity-card,
+.profile-panel,
+.management-card,
+.info-card,
+.record-card,
+.schedule-card,
+.progress-card,
+.contact-card,
+.contact-note,
+.plan,
+.membership,
+.record-form {
+    background: linear-gradient(145deg, #1d1729, #14101d);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 22px;
+    color: var(--text);
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s ease, transform 0.2s ease;
 }
+
+.feature-card:hover,
+.about-card:hover,
+.coach-card:hover,
+.class-card:hover,
+.program-card:hover,
+.activity-card:hover,
+.management-card:hover,
+.profile-card:hover,
+.card:hover {
+    border-color: rgba(192, 132, 252, 0.5);
+    transform: translateY(-3px);
+}
+
+/* =========================
+   NAVIGATION
+========================= */
 
 .navbar {
-    background: #151b15;
+    background: rgba(13, 10, 20, 0.96);
     border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(16px);
 }
 
+.brand-name,
+.brand {
+    color: var(--text);
+}
+
+.brand-icon,
+.brand-mark {
+    background: linear-gradient(135deg, #c084fc, #7e22ce);
+    color: #ffffff;
+    box-shadow: var(--purple-glow);
+}
+
+.nav-links a {
+    color: var(--muted);
+}
+
+.nav-links a:hover {
+    color: var(--primary-light);
+}
+
+/* =========================
+   PAGE CONTAINERS
+========================= */
+
 .main-container {
-    max-width: 1200px;
+    width: 100%;
+    max-width: 1280px;
+    min-height: 75vh;
     margin: 30px auto;
+    padding: 24px;
+}
+
+.home-container,
+.about-container,
+.contact-page,
+.coaches-page,
+.classes-container,
+.programs-container,
+.program-detail,
+.progress-container,
+.schedule-container,
+.login-container,
+.register-container,
+.program-container {
+    color: var(--text);
+}
+
+/* =========================
+   HERO SECTIONS
+========================= */
+
+.hero,
+.about-hero,
+.contact-hero,
+.coaches-hero,
+.classes-header,
+.programs-header,
+.dashboard-welcome,
+.coach-header,
+.page-heading,
+.page-header {
+    background: linear-gradient(135deg, #211431, #130f1e 70%);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+}
+
+.hero-label,
+.about-label,
+.section-label,
+.classes-label,
+.program-label,
+.coaches-label,
+.welcome-tag,
+.coach-tag {
+    color: var(--primary-light);
+}
+
+/* =========================
+   ICONS
+========================= */
+
+.feature-icon,
+.about-card-icon,
+.class-icon,
+.program-icon,
+.activity-icon,
+.management-icon,
+.coach-avatar {
+    background: rgba(168, 85, 247, 0.15);
+    color: var(--primary-light);
+    border-color: var(--border);
+}
+
+/* =========================
+   CARD CONTENT
+========================= */
+
+.card-label,
+.info-row,
+.class-info-row,
+.info-item,
+.profile-item,
+.contact-item {
+    color: var(--muted);
+}
+
+.card-value,
+.coach-info,
+.program-info,
+.class-info,
+.membership-details {
+    color: var(--text);
+}
+
+/* =========================
+   BADGES AND STATUS
+========================= */
+
+.badge,
+.status-badge,
+.difficulty-badge,
+.level,
+.status {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(168, 85, 247, 0.15);
+    color: var(--primary-light);
+    border: 1px solid rgba(168, 85, 247, 0.25);
+}
+
+/* Success state uses the brand purple palette */
+.message.success {
+    color: #e9d5ff;
+    background: rgba(168, 85, 247, 0.13);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+/* Error state */
+.message.error {
+    color: #fecaca;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Warning state */
+.message.warning {
+    color: #fde68a;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+/* =========================
+   DJANGO MESSAGES
+========================= */
+
+.messages {
+    max-width: 1200px;
+    margin: 18px auto;
+    padding: 0 24px;
+}
+
+.message {
+    padding: 15px 20px;
+    margin-bottom: 12px;
+    color: #e9d5ff;
+    background: rgba(168, 85, 247, 0.13);
+    border: 1px solid rgba(192, 132, 252, 0.3);
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* =========================
+   TABLES
+========================= */
+
+table,
+.progress-table,
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--text);
+    background: transparent;
+}
+
+th,
+td {
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    color: var(--primary-light);
+    font-weight: 700;
+    background: rgba(168, 85, 247, 0.1);
+}
+
+td {
+    color: var(--muted);
+}
+
+tr:hover td {
+    background: rgba(168, 85, 247, 0.05);
+}
+
+/* =========================
+   EMPTY STATES
+========================= */
+
+.empty,
+.empty-state,
+.empty-message,
+.empty-row {
+    background: #171221;
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
     padding: 20px;
 }
 
-footer {
-    background: #151b15;
+/* =========================
+   FOOTER
+========================= */
+
+footer,
+.footer {
+    padding: 38px 20px 25px;
+    text-align: center;
+    font-size: 13px;
     border-top: 1px solid var(--border);
     color: var(--muted);
+    background: #0c0912;
 }
+
+footer a,
+.footer a {
+    color: var(--primary-light);
+}
+
+hr,
+.footer-line {
+    border-color: var(--border);
+}
+
+/* =========================
+   IMAGES
+========================= */
+
+img {
+    max-width: 100%;
+}
+
+/* =========================
+   RESPONSIVE TABLETS
+========================= */
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 12px 4%;
+    }
+
+    .nav-links {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .main-container {
+        padding: 16px;
+        margin: 18px auto;
+    }
+
+    .card {
+        padding: 17px;
+    }
+
+    .hero,
+    .about-hero,
+    .contact-hero,
+    .coaches-hero,
+    .classes-header,
+    .programs-header,
+    .dashboard-welcome,
+    .coach-header,
+    .page-heading,
+    .page-header {
+        padding: 25px 18px;
+        border-radius: 15px;
+    }
+
+    .features-grid,
+    .coaches-grid,
+    .classes-grid,
+    .programs-grid,
+    .profile-grid,
+    .activity-grid,
+    .management-grid,
+    .records-grid,
+    .class-grid,
+    .program-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
 
 @media (max-width: 600px) {
     .main-container {
         padding: 12px;
-        margin: 15px auto;
+        margin: 14px auto;
     }
 
-    .card {
-        padding: 16px;
+    .messages {
+        padding: 0 12px;
+    }
+
+    footer,
+    .footer {
+        padding: 28px 12px 20px;
     }
 
     button,
-    .btn {
+    .btn,
+    .login-btn,
+    .register-btn,
+    .action-button,
+    .create-button {
         max-width: 100%;
+    }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
     }
 }

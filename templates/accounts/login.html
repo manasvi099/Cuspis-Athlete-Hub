@@ -5,23 +5,22 @@
 
 {% block extra_css %}
 <style>
-    .main-container {
-        max-width: 100%;
+    .login-page {
         min-height: 75vh;
         display: flex;
         justify-content: center;
         align-items: center;
-        padding: 35px 15px;
+        padding: 55px 18px;
     }
 
     .login-container {
         width: 100%;
         max-width: 460px;
-        background: linear-gradient(145deg, #202820, #151c16);
-        border: 1px solid #354331;
+        background: linear-gradient(145deg, #21182d, #15111e);
+        border: 1px solid #49305f;
         border-radius: 20px;
         padding: 42px;
-        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        box-shadow: 0 22px 65px rgba(0, 0, 0, 0.4);
     }
 
     .login-brand {
@@ -30,96 +29,107 @@
     }
 
     .login-brand .brand-mark {
-        width: 58px;
-        height: 58px;
+        width: 60px;
+        height: 60px;
         margin: 0 auto 18px;
         display: grid;
         place-items: center;
-        border-radius: 16px;
-        background: var(--primary);
-        color: #10170b;
-        font-size: 27px;
+        border-radius: 17px;
+        background: linear-gradient(135deg, #a855f7, #7e22ce);
+        color: #ffffff;
+        font-size: 28px;
         font-weight: 900;
+        box-shadow: 0 8px 25px rgba(168, 85, 247, 0.3);
     }
 
     .login-brand h1 {
-        color: var(--text);
+        color: #f8f5ff;
         font-size: 25px;
         letter-spacing: 1px;
         margin: 0 0 10px;
     }
 
     .login-brand h1 span {
-        color: var(--primary);
+        color: #c084fc;
     }
 
     .login-brand p {
-        color: var(--muted);
+        color: #aaa0b8;
         font-size: 14px;
+        line-height: 1.6;
         margin: 0;
     }
 
     .login-container label {
         display: block;
         margin: 19px 0 8px;
-        color: var(--text);
+        color: #eee7f7;
         font-size: 13px;
-        font-weight: bold;
+        font-weight: 700;
     }
 
     .login-container input {
         width: 100%;
         padding: 14px 15px;
-        background: #111811;
-        border: 1px solid #394638;
+        background: #100d17;
+        border: 1px solid #493957;
         border-radius: 9px;
-        color: white;
+        color: #ffffff;
         outline: none;
+        font-size: 14px;
+        transition: 0.2s ease;
+    }
+
+    .login-container input::placeholder {
+        color: #81768d;
     }
 
     .login-container input:focus {
-        border-color: var(--primary);
-        box-shadow: 0 0 0 3px rgba(183,243,74,0.1);
+        border-color: #a855f7;
+        box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15);
     }
 
     .login-container button {
         width: 100%;
         margin-top: 28px;
         padding: 15px;
-        background: var(--primary);
-        color: #11180c;
+        background: linear-gradient(135deg, #a855f7, #7e22ce);
+        color: #ffffff;
         border: none;
         border-radius: 9px;
-        font-size: 15px;
+        font-size: 14px;
         font-weight: 800;
+        letter-spacing: 0.4px;
         cursor: pointer;
-        transition: 0.2s;
+        transition: 0.2s ease;
     }
 
     .login-container button:hover {
-        background: var(--primary-dark);
+        background: linear-gradient(135deg, #c084fc, #9333ea);
         transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(168, 85, 247, 0.25);
     }
 
     .register-link {
         text-align: center;
-        color: var(--muted);
+        color: #e9d5ff;
         font-size: 14px;
         margin: 25px 0 0;
     }
 
     .register-link a {
-        color: var(--primary);
-        font-weight: bold;
+        color: #c084fc;
+        font-weight: 800;
+        text-decoration: none;
     }
 
     .register-link a:hover {
-        color: white;
+        color: #ffffff;
     }
 
-    @media(max-width: 500px) {
+    @media (max-width: 500px) {
         .login-container {
-            padding: 28px 21px;
+            padding: 30px 22px;
         }
 
         .login-brand h1 {
@@ -131,47 +141,49 @@
 
 {% block content %}
 
-<div class="login-container">
+<div class="login-page">
+    <div class="login-container">
 
-    <div class="login-brand">
-        <div class="brand-mark">C</div>
+        <div class="login-brand">
+            <div class="brand-mark">C</div>
 
-        <h1>CUSPIS <span>ATHLETE HUB</span></h1>
+            <h1>CUSPIS <span>ATHLETE HUB</span></h1>
 
-        <p>Welcome back. Your fitness journey continues here.</p>
+            <p>Welcome back. Your fitness journey continues here.</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter your username"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">LOGIN TO YOUR ACCOUNT →</button>
+        </form>
+
+        <p class="register-link">
+            Don't have an account?
+            <a href="{% url 'register' %}">Create Account</a>
+        </p>
+
     </div>
-
-    <form method="POST">
-        {% csrf_token %}
-
-        <label for="username">Username</label>
-        <input
-            type="text"
-            id="username"
-            name="username"
-            placeholder="Enter your username"
-            autocomplete="username"
-            required
-        >
-
-        <label for="password">Password</label>
-        <input
-            type="password"
-            id="password"
-            name="password"
-            placeholder="Enter your password"
-            autocomplete="current-password"
-            required
-        >
-
-        <button type="submit">LOGIN TO YOUR ACCOUNT →</button>
-    </form>
-
-    <p class="register-link">
-        Don't have an account?
-        <a href="{% url 'register' %}">Create Account</a>
-    </p>
-
 </div>
 
 {% endblock %}
