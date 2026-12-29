@@ -1,0 +1,320 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Fitness Records | Cuspis Athlete Hub{% endblock %}
+
+{% block extra_css %}
+<style>
+    .main-container {
+        background: var(--background);
+        color: var(--text);
+        max-width: 100%;
+        margin: 0;
+        padding: 35px 7%;
+        min-height: 100vh;
+    }
+
+    .page-header {
+        margin-bottom: 30px;
+    }
+
+    .page-header h1 {
+        color: var(--text);
+        font-size: 30px;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        color: var(--muted);
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    .record-form {
+        background: var(--surface);
+        padding: 28px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        margin-bottom: 40px;
+    }
+
+    .record-form h2 {
+        color: var(--primary);
+        margin: 0 0 24px;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 20px;
+    }
+
+    .record-form label {
+        display: block;
+        margin-bottom: 9px;
+        color: var(--text);
+        font-weight: 600;
+    }
+
+    .record-form input,
+    .record-form textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 13px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        background: var(--background);
+        color: var(--text);
+        font-size: 15px;
+        font-family: inherit;
+        outline: none;
+    }
+
+    .record-form input:focus,
+    .record-form textarea:focus {
+        border-color: var(--primary);
+    }
+
+    .record-form input::placeholder,
+    .record-form textarea::placeholder {
+        color: var(--muted);
+    }
+
+    .record-form textarea {
+        resize: vertical;
+    }
+
+    .full-width {
+        grid-column: 1 / -1;
+    }
+
+    .record-form button {
+        background: var(--primary);
+        color: #101411;
+        border: none;
+        padding: 13px 24px;
+        border-radius: 9px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 700;
+        margin-top: 22px;
+        transition: 0.2s ease;
+    }
+
+    .record-form button:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+    }
+
+    .section-title {
+        margin-bottom: 22px;
+        color: var(--text);
+        font-size: 23px;
+    }
+
+    .records-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .record-card {
+        background: var(--surface);
+        padding: 25px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        line-height: 1.9;
+        overflow-wrap: anywhere;
+        transition: 0.2s ease;
+    }
+
+    .record-card:hover {
+        border-color: var(--primary);
+        transform: translateY(-3px);
+    }
+
+    .record-card h3 {
+        color: var(--primary);
+        margin: 0 0 15px;
+        font-size: 19px;
+    }
+
+    .record-card p {
+        color: var(--muted);
+        margin: 7px 0;
+    }
+
+    .record-card strong {
+        color: var(--text);
+    }
+
+    .empty {
+        background: var(--surface);
+        padding: 35px;
+        border-radius: var(--radius);
+        border: 1px dashed var(--border);
+        color: var(--muted);
+        text-align: center;
+        grid-column: 1 / -1;
+    }
+
+    .empty h3 {
+        color: var(--primary);
+        margin-top: 0;
+    }
+
+    @media (max-width: 600px) {
+        .main-container {
+            padding: 25px 5%;
+        }
+
+        .page-header h1 {
+            font-size: 25px;
+        }
+
+        .record-form {
+            padding: 20px;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .record-form button {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="main-container">
+
+    <div class="page-header">
+        <h1>My Fitness Records</h1>
+        <p class="subtitle">
+            Track your workouts, weight and fitness progress.
+        </p>
+    </div>
+
+    <div class="record-form">
+
+        <h2>Add New Fitness Record</h2>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Record Date</label>
+                    <input type="date" name="record_date" required>
+                </div>
+
+                <div>
+                    <label>Workout Name</label>
+                    <input type="text"
+                           name="workout_name"
+                           placeholder="Example: Cardio Training"
+                           required>
+                </div>
+
+                <div>
+                    <label>Weight (kg)</label>
+                    <input type="number"
+                           name="weight"
+                           step="0.1"
+                           min="0">
+                </div>
+
+                <div>
+                    <label>Duration (Minutes)</label>
+                    <input type="number"
+                           name="duration_minutes"
+                           min="1"
+                           required>
+                </div>
+
+                <div>
+                    <label>Calories Burned</label>
+                    <input type="number"
+                           name="calories_burned"
+                           min="0">
+                </div>
+
+                <div class="full-width">
+                    <label>Notes</label>
+                    <textarea name="notes"
+                              rows="3"
+                              placeholder="Enter workout details..."></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit">Save Fitness Record</button>
+
+        </form>
+
+    </div>
+
+    <h2 class="section-title">My Workout History</h2>
+
+    <div class="records-grid">
+
+        {% for record in records %}
+
+            <div class="record-card">
+
+                <h3>{{ record.workout_name }}</h3>
+
+                <p>
+                    <strong>Date:</strong>
+                    {{ record.record_date }}
+                </p>
+
+                <p>
+                    <strong>Weight:</strong>
+                    {% if record.weight %}
+                        {{ record.weight }} kg
+                    {% else %}
+                        Not added
+                    {% endif %}
+                </p>
+
+                <p>
+                    <strong>Duration:</strong>
+                    {{ record.duration_minutes }} minutes
+                </p>
+
+                <p>
+                    <strong>Calories:</strong>
+                    {% if record.calories_burned %}
+                        {{ record.calories_burned }} kcal
+                    {% else %}
+                        Not added
+                    {% endif %}
+                </p>
+
+                <p>
+                    <strong>Notes:</strong>
+                    {{ record.notes|default:"No notes" }}
+                </p>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty">
+                <h3>No Fitness Records Yet</h3>
+                <p>Add your first workout record above.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

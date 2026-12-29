@@ -1,0 +1,322 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Athlete Dashboard | Cuspis Athlete Hub{% endblock %}
+
+{% block extra_css %}
+<style>
+    .main-container {
+        max-width: 100%;
+        margin: 0;
+        padding: 42px 6%;
+        background: var(--background);
+    }
+
+    .dashboard-welcome {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-bottom: 35px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: clamp(27px, 4vw, 42px);
+        line-height: 1.2;
+        margin: 0 0 10px;
+        color: var(--text);
+    }
+
+    .dashboard-welcome h1 span {
+        color: var(--primary);
+    }
+
+    .dashboard-welcome p {
+        color: var(--muted);
+        margin: 0;
+    }
+
+    .welcome-tag {
+        border: 1px solid #465b31;
+        background: #202b1c;
+        color: var(--primary);
+        padding: 10px 17px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .section-heading h2 {
+        margin: 0;
+        font-size: 22px;
+        color: var(--text);
+    }
+
+    .section-heading p {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 4px 0 0;
+    }
+
+    .profile-section,
+    .activity-section {
+        margin-bottom: 35px;
+    }
+
+    .profile-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 16px;
+    }
+
+    .profile-card {
+        background: linear-gradient(145deg, #202820, #171e18);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 23px;
+        min-height: 125px;
+        transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .profile-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--primary);
+    }
+
+    .profile-card .card-label {
+        color: var(--muted);
+        font-size: 13px;
+        margin-bottom: 13px;
+        display: block;
+    }
+
+    .profile-card .card-value {
+        color: var(--text);
+        font-size: 19px;
+        font-weight: bold;
+        overflow-wrap: anywhere;
+        margin: 0;
+    }
+
+    .activity-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+        gap: 18px;
+    }
+
+    .activity-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        padding: 24px;
+        transition: transform 0.2s, border-color 0.2s;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .activity-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary);
+    }
+
+    .activity-icon {
+        width: 46px;
+        height: 46px;
+        display: grid;
+        place-items: center;
+        background: #29351f;
+        color: var(--primary);
+        border-radius: 12px;
+        font-size: 22px;
+        margin-bottom: 18px;
+    }
+
+    .activity-card h3 {
+        color: var(--text);
+        font-size: 17px;
+        margin: 0 0 9px;
+    }
+
+    .activity-card p {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+        margin: 0 0 20px;
+        flex-grow: 1;
+    }
+
+    .activity-card a {
+        display: inline-block;
+        background: var(--primary);
+        color: #11180c;
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: bold;
+        transition: background 0.2s;
+    }
+
+    .activity-card a:hover {
+        background: var(--primary-dark);
+        color: #11180c;
+    }
+
+    @media (max-width: 600px) {
+        .main-container {
+            padding: 25px 15px;
+        }
+
+        .dashboard-welcome {
+            align-items: flex-start;
+        }
+
+        .profile-grid,
+        .activity-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .profile-card,
+        .activity-card {
+            padding: 19px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-welcome">
+    <div>
+        <h1>
+            Welcome back,<br>
+            <span>{{ user_profile.user.first_name|default:user_profile.user.username }}</span>
+        </h1>
+        <p>Your fitness journey. Your progress. Your goals.</p>
+    </div>
+
+    <div class="welcome-tag">
+        ATHLETE ACCOUNT
+    </div>
+</section>
+
+<section class="profile-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>My Fitness Profile</h2>
+            <p>Your personal fitness information</p>
+        </div>
+    </div>
+
+    <div class="profile-grid">
+
+        <div class="profile-card">
+            <span class="card-label">USERNAME</span>
+            <p class="card-value">{{ user_profile.user.username }}</p>
+        </div>
+
+        <div class="profile-card">
+            <span class="card-label">PHONE NUMBER</span>
+            <p class="card-value">{{ user_profile.phone|default:"Not added" }}</p>
+        </div>
+
+        <div class="profile-card">
+            <span class="card-label">GENDER</span>
+            <p class="card-value">{{ user_profile.get_gender_display|default:"Not added" }}</p>
+        </div>
+
+        <div class="profile-card">
+            <span class="card-label">HEIGHT</span>
+            <p class="card-value">
+                {% if athlete.height %}{{ athlete.height }} cm{% else %}Not added{% endif %}
+            </p>
+        </div>
+
+        <div class="profile-card">
+            <span class="card-label">WEIGHT</span>
+            <p class="card-value">
+                {% if athlete.weight %}{{ athlete.weight }} kg{% else %}Not added{% endif %}
+            </p>
+        </div>
+
+        <div class="profile-card">
+            <span class="card-label">FITNESS LEVEL</span>
+            <p class="card-value">{{ athlete.get_fitness_level_display }}</p>
+        </div>
+
+        <div class="profile-card">
+            <span class="card-label">FITNESS GOAL</span>
+            <p class="card-value">{{ athlete.fitness_goal|default:"Not added" }}</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="activity-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>My Activities</h2>
+            <p>Everything you need for your fitness journey</p>
+        </div>
+    </div>
+
+    <div class="activity-grid">
+
+        <div class="activity-card">
+            <div class="activity-icon">✦</div>
+            <h3>Training Programs</h3>
+            <p>Explore available fitness and training programs.</p>
+            <a href="{% url 'training_programs' %}">Explore Programs →</a>
+        </div>
+
+        <div class="activity-card">
+            <div class="activity-icon">◈</div>
+            <h3>Fitness Classes</h3>
+            <p>Discover available fitness classes and book your place.</p>
+            <a href="{% url 'fitness_classes' %}">View Classes →</a>
+        </div>
+
+        <div class="activity-card">
+            <div class="activity-icon">↗</div>
+            <h3>Fitness Records</h3>
+            <p>Maintain and track your personal fitness records.</p>
+            <a href="{% url 'fitness_records' %}">My Records →</a>
+        </div>
+
+        <div class="activity-card">
+            <div class="activity-icon">⌁</div>
+            <h3>Workout Schedules</h3>
+            <p>View workout schedules assigned by your coach.</p>
+            <a href="{% url 'my_workout_schedules' %}">View Workouts →</a>
+        </div>
+
+        <div class="activity-card">
+            <div class="activity-icon">◇</div>
+            <h3>Membership Plans</h3>
+            <p>Explore available membership plans and pricing.</p>
+            <a href="{% url 'membership_plans' %}">Explore Plans →</a>
+        </div>
+
+        <div class="activity-card">
+            <div class="activity-icon">✓</div>
+            <h3>My Memberships</h3>
+            <p>View your active and previous membership details.</p>
+            <a href="{% url 'my_memberships' %}">View Memberships →</a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

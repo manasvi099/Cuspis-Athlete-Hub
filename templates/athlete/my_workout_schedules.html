@@ -1,0 +1,194 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Workout Schedules | Cuspis Athlete Hub{% endblock %}
+
+{% block extra_css %}
+<style>
+    .main-container {
+        background: var(--background);
+        color: var(--text);
+        max-width: 100%;
+        min-height: 100vh;
+        margin: 0;
+        padding: 35px 6%;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .page-header {
+        margin-bottom: 25px;
+    }
+
+    .page-header h1 {
+        color: var(--primary);
+        font-size: 30px;
+        margin-bottom: 12px;
+    }
+
+    .subtitle {
+        color: var(--muted);
+        line-height: 1.6;
+    }
+
+    .back {
+        display: inline-block;
+        margin: 10px 0 25px;
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .back:hover {
+        color: var(--primary-dark);
+    }
+
+    .card {
+        background: var(--surface);
+        padding: 25px;
+        margin-bottom: 20px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        transition: 0.2s ease;
+    }
+
+    .card:hover {
+        border-color: var(--primary);
+        transform: translateY(-2px);
+    }
+
+    .card h2 {
+        color: var(--primary);
+        margin-top: 0;
+        margin-bottom: 18px;
+        font-size: 21px;
+    }
+
+    .details {
+        color: var(--muted);
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+    }
+
+    .details p {
+        margin: 9px 0;
+    }
+
+    .details strong {
+        color: var(--text);
+    }
+
+    .empty {
+        background: var(--surface);
+        padding: 35px 25px;
+        border-radius: var(--radius);
+        border: 1px dashed var(--border);
+        color: var(--muted);
+        text-align: center;
+    }
+
+    .empty h2 {
+        color: var(--primary);
+        margin-top: 0;
+    }
+
+    .message {
+        background: var(--surface);
+        color: var(--primary);
+        border: 1px solid var(--border);
+        padding: 12px 16px;
+        border-radius: 9px;
+        margin-bottom: 15px;
+    }
+
+    @media (max-width: 600px) {
+        .main-container {
+            padding: 25px 5%;
+        }
+
+        .page-header h1 {
+            font-size: 25px;
+        }
+
+        .card {
+            padding: 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="main-container">
+
+    <div class="container">
+
+        <div class="page-header">
+            <h1>My Workout Schedules</h1>
+            <p class="subtitle">
+                View the workout plans assigned to you by your coach.
+            </p>
+        </div>
+
+        <a href="{% url 'athlete_dashboard' %}" class="back">
+            ← Back to Athlete Dashboard
+        </a>
+
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+
+        {% for schedule in schedules %}
+
+            <div class="card">
+
+                <h2>{{ schedule.workout_name }}</h2>
+
+                <div class="details">
+
+                    <p>
+                        <strong>Coach:</strong>
+                        {{ schedule.coach.user_profile.user.username }}
+                    </p>
+
+                    <p>
+                        <strong>Description:</strong>
+                        {{ schedule.description|default:"No description provided." }}
+                    </p>
+
+                    <p>
+                        <strong>Workout Date:</strong>
+                        {{ schedule.workout_date|date:"d M Y" }}
+                    </p>
+
+                    <p>
+                        <strong>Start Time:</strong>
+                        {{ schedule.start_time|time:"h:i A" }}
+                    </p>
+
+                    <p>
+                        <strong>End Time:</strong>
+                        {{ schedule.end_time|time:"h:i A" }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty">
+                <h2>No Workout Schedules Yet</h2>
+                <p>Your coach has not assigned any workout schedules to you.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

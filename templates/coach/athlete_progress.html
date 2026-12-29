@@ -1,0 +1,341 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Athlete Progress | Cuspis Athlete Hub{% endblock %}
+
+{% block extra_css %}
+<style>
+    .main-container {
+        max-width: 100%;
+        margin: 0;
+        padding: 40px 6%;
+    }
+
+    .progress-container {
+        max-width: 1150px;
+        margin: auto;
+    }
+
+    .page-header {
+        margin-bottom: 30px;
+    }
+
+    .page-header h1 {
+        color: var(--text);
+        font-size: clamp(26px, 4vw, 36px);
+        margin: 0 0 10px;
+    }
+
+    .page-header h1 span {
+        color: var(--primary);
+    }
+
+    .page-header p {
+        color: var(--muted);
+        margin: 0 0 15px;
+    }
+
+    .back-link {
+        color: var(--primary);
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .progress-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 27px;
+        margin-bottom: 25px;
+    }
+
+    .card-heading {
+        margin-bottom: 22px;
+    }
+
+    .card-heading h2 {
+        color: var(--text);
+        font-size: 21px;
+        margin: 0 0 7px;
+    }
+
+    .card-heading p {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .select-form label {
+        display: block;
+        color: var(--text);
+        font-size: 13px;
+        font-weight: bold;
+        margin-bottom: 9px;
+    }
+
+    .select-form select {
+        width: 100%;
+        padding: 13px 14px;
+        background: #111811;
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        margin: 0;
+    }
+
+    .select-form select:focus {
+        outline: none;
+        border-color: var(--primary);
+    }
+
+    .action-button {
+        margin-top: 17px;
+        padding: 13px 22px;
+        background: var(--primary);
+        color: #11180c;
+        border: none;
+        border-radius: 9px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .action-button:hover {
+        background: var(--primary-dark);
+    }
+
+    .athlete-info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 15px;
+    }
+
+    .info-item {
+        background: #111811;
+        border: 1px solid #303b2e;
+        border-radius: 11px;
+        padding: 18px;
+        min-width: 0;
+    }
+
+    .info-item span {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 9px;
+    }
+
+    .info-item strong {
+        color: var(--text);
+        font-size: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .progress-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 800px;
+    }
+
+    .progress-table th {
+        background: #202820;
+        color: var(--primary);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+    }
+
+    .progress-table th,
+    .progress-table td {
+        padding: 15px 13px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .progress-table td {
+        color: var(--text);
+        font-size: 13px;
+    }
+
+    .progress-table tbody tr:hover {
+        background: #202820;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 28px;
+        color: var(--muted);
+        background: #111811;
+        border: 1px dashed var(--border);
+        border-radius: 10px;
+    }
+
+    @media(max-width: 650px) {
+        .main-container {
+            padding: 25px 14px;
+        }
+
+        .progress-card {
+            padding: 19px;
+        }
+
+        .athlete-info-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .action-button {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="progress-container">
+
+    <div class="page-header">
+        <h1>Athlete <span>Progress Tracking</span></h1>
+        <p>Monitor athlete performance, fitness records and development.</p>
+
+        <a href="{% url 'coach_dashboard' %}" class="back-link">
+            ← Back to Coach Dashboard
+        </a>
+    </div>
+
+    <section class="progress-card">
+
+        <div class="card-heading">
+            <h2>Select Athlete</h2>
+            <p>Choose an athlete to review their fitness progress.</p>
+        </div>
+
+        <form method="GET" class="select-form">
+
+            <label for="athlete">Choose Athlete</label>
+
+            <select name="athlete" id="athlete" required>
+                <option value="">Select an Athlete</option>
+
+                {% for athlete in athletes %}
+                    <option
+                        value="{{ athlete.id }}"
+                        {% if selected_athlete and selected_athlete.id == athlete.id %}selected{% endif %}
+                    >
+                        {{ athlete.user_profile.user.username }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <button type="submit" class="action-button">
+                View Athlete Progress →
+            </button>
+
+        </form>
+
+    </section>
+
+    {% if selected_athlete %}
+
+        <section class="progress-card">
+
+            <div class="card-heading">
+                <h2>Athlete Information</h2>
+                <p>Personal fitness profile and training goal.</p>
+            </div>
+
+            <div class="athlete-info-grid">
+
+                <div class="info-item">
+                    <span>Full Name</span>
+                    <strong>
+                        {{ selected_athlete.user_profile.user.first_name }}
+                        {{ selected_athlete.user_profile.user.last_name }}
+                    </strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Username</span>
+                    <strong>{{ selected_athlete.user_profile.user.username }}</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Fitness Level</span>
+                    <strong>{{ selected_athlete.get_fitness_level_display }}</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Fitness Goal</span>
+                    <strong>{{ selected_athlete.fitness_goal|default:"Not provided" }}</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="progress-card">
+
+            <div class="card-heading">
+                <h2>Fitness Records</h2>
+                <p>Review recorded workouts and fitness performance.</p>
+            </div>
+
+            {% if records %}
+
+                <div class="table-wrapper">
+
+                    <table class="progress-table">
+
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Workout</th>
+                                <th>Weight (kg)</th>
+                                <th>Duration (min)</th>
+                                <th>Calories</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for record in records %}
+                                <tr>
+                                    <td>{{ record.record_date|date:"d M Y" }}</td>
+                                    <td>{{ record.workout_name }}</td>
+                                    <td>{{ record.weight|default:"-" }}</td>
+                                    <td>{{ record.duration_minutes }}</td>
+                                    <td>{{ record.calories_burned|default:"-" }}</td>
+                                    <td>{{ record.notes|default:"-" }}</td>
+                                </tr>
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    No fitness records available for this athlete yet.
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

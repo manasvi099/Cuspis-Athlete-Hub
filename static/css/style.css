@@ -1,0 +1,120 @@
+/* =================================
+   CUSPIS ATHLETE HUB
+   Premium Athletic Theme
+================================= */
+
+:root {
+    --primary: #b7f34a;
+    --primary-dark: #91c92f;
+    --background: #101411;
+    --surface: #191f1a;
+    --surface-light: #222a23;
+    --text: #f4f6f0;
+    --muted: #a5afa2;
+    --border: #303a30;
+    --radius: 14px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+a:hover {
+    color: white;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button,
+.btn {
+    background: var(--primary);
+    color: #11180c;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover,
+.btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+}
+
+.navbar {
+    background: #151b15;
+    border-bottom: 1px solid var(--border);
+}
+
+.main-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+footer {
+    background: #151b15;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+}
+
+@media (max-width: 600px) {
+    .main-container {
+        padding: 12px;
+        margin: 15px auto;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    button,
+    .btn {
+        max-width: 100%;
+    }
+}

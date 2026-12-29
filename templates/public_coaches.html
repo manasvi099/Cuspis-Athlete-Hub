@@ -1,0 +1,205 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Our Coaches | Cuspis Athlete Hub{% endblock %}
+
+{% block extra_css %}
+<style>
+    .coaches-page {
+        max-width: 1200px;
+        margin: auto;
+        padding: 55px 6%;
+        color: var(--text);
+    }
+
+    .coaches-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .coaches-header h1 {
+        font-size: clamp(30px, 5vw, 46px);
+        margin-bottom: 12px;
+    }
+
+    .coaches-header h1 span {
+        color: var(--primary);
+    }
+
+    .coaches-header p {
+        color: var(--muted);
+        line-height: 1.7;
+    }
+
+    .coaches-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .coach-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 26px;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .coach-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary);
+    }
+
+    .coach-card h2 {
+        color: var(--primary);
+        font-size: 22px;
+        margin-bottom: 8px;
+        overflow-wrap: anywhere;
+    }
+
+    .coach-card p {
+        color: var(--muted);
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    .coach-specialization {
+        color: var(--text) !important;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .coach-detail {
+        margin: 9px 0;
+        font-size: 14px;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 45px 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        color: var(--muted);
+    }
+
+    .coach-cta {
+        text-align: center;
+        margin-top: 45px;
+    }
+
+    .coach-cta a {
+        display: inline-block;
+        background: var(--primary);
+        color: #101411;
+        padding: 13px 25px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 700;
+    }
+
+    @media (max-width: 850px) {
+        .coaches-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 580px) {
+        .coaches-page {
+            padding: 35px 18px;
+        }
+
+        .coaches-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .coach-card {
+            padding: 22px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="coaches-page">
+
+    <div class="coaches-header">
+        <h1>Meet Our <span>Coaches</span></h1>
+
+        <p>
+            Learn from experienced fitness professionals
+            who guide you towards your fitness goals.
+        </p>
+    </div>
+
+
+    {% if coaches %}
+
+        <div class="coaches-grid">
+
+            {% for coach in coaches %}
+
+                <div class="coach-card">
+
+                    <h2>
+                        {{ coach.user_profile.user.get_full_name|default:coach.user_profile.user.username }}
+                    </h2>
+
+                    <p class="coach-specialization">
+                        {{ coach.specialization }}
+                    </p>
+
+                    <p class="coach-detail">
+                        <strong>Experience:</strong>
+                        {{ coach.experience_years }} years
+                    </p>
+
+                    {% if coach.qualification %}
+                        <p class="coach-detail">
+                            <strong>Qualification:</strong>
+                            {{ coach.qualification }}
+                        </p>
+                    {% endif %}
+
+                    {% if coach.certification %}
+                        <p class="coach-detail">
+                            <strong>Certification:</strong>
+                            {{ coach.certification }}
+                        </p>
+                    {% endif %}
+
+                    {% if coach.bio %}
+                        <p>{{ coach.bio }}</p>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+            <h2>Coaches Coming Soon</h2>
+
+            <p>
+                Our approved coach profiles will be displayed here.
+                Please check back soon.
+            </p>
+        </div>
+
+    {% endif %}
+
+
+    <div class="coach-cta">
+        <a href="{% url 'register' %}">
+            Join Cuspis Athlete Hub
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

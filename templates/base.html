@@ -1,0 +1,280 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Cuspis Athlete Hub{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .navbar {
+            min-height: 78px;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            z-index: 10;
+        }
+
+        .navbar h2 {
+            color: var(--primary);
+            margin: 0;
+            font-size: 22px;
+            letter-spacing: 1.3px;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .navbar a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 11px 15px;
+            border-radius: 50px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        /* Bubble hover effect */
+
+        .nav-links a:not(.register-link):hover {
+            background: var(--primary);
+            color: #101411;
+            transform: translateY(-4px);
+            box-shadow: 0 7px 20px rgba(183, 243, 74, 0.25);
+        }
+
+        .nav-links a:not(.register-link):active {
+            transform: scale(0.94);
+        }
+
+        .navbar .register-link {
+            background: var(--primary);
+            color: #101411;
+            padding: 11px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(183, 243, 74, 0.18);
+            transition: all 0.3s ease;
+        }
+
+        .navbar .register-link:hover {
+            background: #d0ff75;
+            color: #101411;
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 8px 22px rgba(183, 243, 74, 0.35);
+        }
+
+        .main-container {
+            max-width: 1200px;
+            min-height: 75vh;
+            margin: 30px auto;
+            padding: 24px;
+        }
+
+        .messages {
+            max-width: 1200px;
+            margin: 18px auto;
+            padding: 0 24px;
+        }
+
+        .message {
+            background: #202d1d;
+            color: #d6f5b0;
+            border: 1px solid #425b30;
+            border-radius: 10px;
+            padding: 13px 18px;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            padding: 24px 15px;
+            text-align: center;
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--muted);
+            text-decoration: none;
+            padding: 8px 13px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            background: var(--primary);
+            color: #101411;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 900px) {
+            .navbar {
+                flex-direction: column;
+                justify-content: center;
+                padding: 18px 15px;
+            }
+
+            .nav-links {
+                gap: 6px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar h2 {
+                font-size: 19px;
+                text-align: center;
+            }
+
+            .nav-links {
+                gap: 5px;
+                max-width: 100%;
+            }
+
+            .navbar a {
+                font-size: 12px;
+                padding: 9px 12px;
+            }
+
+            .main-container {
+                padding: 12px;
+                margin: 15px auto;
+            }
+
+            .messages {
+                padding: 0 12px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .navbar a,
+            .footer-links a {
+                transition: none;
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <h2>CUSPIS ATHLETE HUB</h2>
+
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}">Home</a>
+
+            <a href="{% url 'about' %}">About</a>
+
+            <a href="{% url 'public_training_programs' %}">
+                Training Programs
+            </a>
+
+            <a href="{% url 'public_fitness_classes' %}">
+                Fitness Classes
+            </a>
+
+            <a href="{% url 'public_coaches' %}">Coaches</a>
+
+            <a href="{% url 'contact' %}">Contact</a>
+
+            {% if user.is_authenticated %}
+
+                {% if user.is_superuser %}
+                    <a href="{% url 'admin:index' %}">Admin Panel</a>
+                {% endif %}
+
+                <a href="{% url 'logout' %}">Logout</a>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">Login</a>
+
+                <a href="{% url 'register' %}" class="register-link">
+                    Register
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="message">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+
+    <main class="main-container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+
+    <footer>
+
+        <div class="footer-links">
+
+            <a href="{% url 'home' %}">Home</a>
+
+            <a href="{% url 'about' %}">About</a>
+
+            <a href="{% url 'public_training_programs' %}">
+                Training Programs
+            </a>
+
+            <a href="{% url 'public_fitness_classes' %}">
+                Fitness Classes
+            </a>
+
+            <a href="{% url 'public_coaches' %}">Coaches</a>
+
+            <a href="{% url 'contact' %}">Contact</a>
+
+        </div>
+
+        <p>
+            &copy; 2026 Cuspis Athlete Hub. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

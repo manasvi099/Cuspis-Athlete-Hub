@@ -1,0 +1,211 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Contact Us | Cuspis Athlete Hub{% endblock %}
+
+{% block extra_css %}
+<style>
+    .contact-page {
+        max-width: 1150px;
+        margin: auto;
+        padding: 55px 6%;
+        color: var(--text);
+    }
+
+    .contact-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .contact-header h1 {
+        font-size: clamp(30px, 5vw, 46px);
+        margin-bottom: 12px;
+    }
+
+    .contact-header h1 span {
+        color: var(--primary);
+    }
+
+    .contact-header p {
+        color: var(--muted);
+        line-height: 1.7;
+    }
+
+    .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px;
+    }
+
+    .contact-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 30px;
+    }
+
+    .contact-card h2 {
+        color: var(--primary);
+        margin-bottom: 18px;
+        font-size: 23px;
+    }
+
+    .contact-item {
+        padding: 15px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .contact-item:last-child {
+        border-bottom: none;
+    }
+
+    .contact-item strong {
+        display: block;
+        margin-bottom: 7px;
+    }
+
+    .contact-item p {
+        color: var(--muted);
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .contact-item a {
+        color: var(--muted);
+        text-decoration: none;
+    }
+
+    .contact-item a:hover {
+        color: var(--primary);
+    }
+
+    .contact-note {
+        margin-top: 25px;
+        padding: 20px;
+        background: var(--surface-light);
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        line-height: 1.7;
+    }
+
+    .contact-cta {
+        text-align: center;
+        margin-top: 35px;
+    }
+
+    .contact-cta a {
+        display: inline-block;
+        background: var(--primary);
+        color: #101411;
+        padding: 13px 25px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 700;
+    }
+
+    @media (max-width: 650px) {
+        .contact-page {
+            padding: 35px 18px;
+        }
+
+        .contact-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .contact-card {
+            padding: 23px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="contact-page">
+
+    <div class="contact-header">
+        <h1>Contact <span>Us</span></h1>
+
+        <p>
+            Have questions about training, fitness programs or
+            memberships? We are here to help you.
+        </p>
+    </div>
+
+
+    <div class="contact-grid">
+
+        <div class="contact-card">
+
+            <h2>Get In Touch</h2>
+
+            <div class="contact-item">
+                <strong>Email Address</strong>
+                <p>
+                    <a href="mailto:manasvinakrani@gmail.com">
+                        manasvinakrani@gmail.com
+                    </a>
+                </p>
+            </div>
+
+            <div class="contact-item">
+                <strong>Phone Number</strong>
+                <p>
+                    <a href="tel:+919106828384">
+                        +91 9106828384
+                    </a>
+                </p>
+            </div>
+
+            <div class="contact-item">
+                <strong>Address</strong>
+                <p>Bengaluru, Karnataka, India</p>
+            </div>
+
+        </div>
+
+
+        <div class="contact-card">
+
+            <h2>How We Can Help</h2>
+
+            <div class="contact-item">
+                <strong>Training Programs</strong>
+                <p>
+                    Explore fitness programs designed for
+                    different fitness levels and goals.
+                </p>
+            </div>
+
+            <div class="contact-item">
+                <strong>Fitness Classes</strong>
+                <p>
+                    Discover available fitness classes and
+                    their schedules.
+                </p>
+            </div>
+
+            <div class="contact-item">
+                <strong>Membership Information</strong>
+                <p>
+                    Explore membership plans and available
+                    platform features.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="contact-cta">
+        <a href="{% url 'register' %}">
+            Join Cuspis Athlete Hub
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

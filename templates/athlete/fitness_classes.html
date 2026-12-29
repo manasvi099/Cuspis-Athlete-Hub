@@ -1,0 +1,320 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Fitness Classes | Cuspis Athlete Hub{% endblock %}
+
+{% block extra_css %}
+<style>
+    .main-container {
+        max-width: 100%;
+        margin: 0;
+        padding: 40px 6%;
+    }
+
+    .classes-container {
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .page-heading {
+        margin-bottom: 32px;
+    }
+
+    .page-heading h1 {
+        color: var(--text);
+        font-size: clamp(27px, 4vw, 38px);
+        margin: 0 0 10px;
+    }
+
+    .page-heading h1 span {
+        color: var(--primary);
+    }
+
+    .subtitle {
+        color: var(--muted);
+        margin: 0;
+    }
+
+    .class-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 22px;
+    }
+
+    .class-card {
+        background: var(--surface);
+        padding: 25px;
+        border-radius: 15px;
+        border: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .class-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--primary);
+    }
+
+    .class-icon {
+        width: 46px;
+        height: 46px;
+        display: grid;
+        place-items: center;
+        background: #29351f;
+        color: var(--primary);
+        border-radius: 12px;
+        font-size: 22px;
+        margin-bottom: 17px;
+    }
+
+    .class-card h2 {
+        color: var(--text);
+        font-size: 19px;
+        margin: 0 0 12px;
+    }
+
+    .description {
+        color: var(--muted);
+        line-height: 1.7;
+        font-size: 14px;
+        margin: 0 0 18px;
+    }
+
+    .details {
+        border-top: 1px solid var(--border);
+        padding-top: 13px;
+        margin-bottom: 20px;
+    }
+
+    .details p {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        color: var(--muted);
+        font-size: 13px;
+        margin: 10px 0;
+    }
+
+    .details strong {
+        color: var(--text);
+        text-align: right;
+    }
+
+    .class-card form {
+        margin-top: auto;
+    }
+
+    .class-card button {
+        background: var(--primary);
+        color: #11180c;
+        border: none;
+        padding: 13px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: bold;
+        width: 100%;
+        transition: 0.2s;
+    }
+
+    .class-card button:hover {
+        background: var(--primary-dark);
+    }
+
+    .status {
+        margin-top: auto;
+        padding: 12px;
+        text-align: center;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .booked {
+        background: #202b1c;
+        border: 1px solid #465b31;
+        color: var(--primary);
+    }
+
+    .full {
+        background: #30251c;
+        border: 1px solid #63452d;
+        color: #e9b27c;
+    }
+
+    .empty {
+        background: var(--surface);
+        padding: 35px 20px;
+        border-radius: 12px;
+        border: 1px dashed var(--border);
+        color: var(--muted);
+        text-align: center;
+        grid-column: 1 / -1;
+    }
+
+    .section-title {
+        margin: 42px 0 20px;
+        color: var(--text);
+        font-size: 23px;
+    }
+
+    .my-booking {
+        margin-bottom: 15px;
+    }
+
+    .my-booking p {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 8px 0;
+    }
+
+    .my-booking strong {
+        color: var(--primary);
+    }
+
+    @media(max-width: 600px) {
+        .main-container {
+            padding: 25px 15px;
+        }
+
+        .class-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .class-card {
+            padding: 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="classes-container">
+
+    <div class="page-heading">
+        <h1>Fitness <span>Classes</span></h1>
+        <p class="subtitle">
+            Explore available fitness classes and book your preferred session.
+        </p>
+    </div>
+
+    <div class="class-grid">
+
+        {% for fitness_class in classes %}
+
+            <div class="class-card">
+
+                <div class="class-icon">✦</div>
+
+                <h2>{{ fitness_class.title }}</h2>
+
+                <p class="description">
+                    {{ fitness_class.description }}
+                </p>
+
+                <div class="details">
+
+                    <p>
+                        <span>Date</span>
+                        <strong>{{ fitness_class.class_date }}</strong>
+                    </p>
+
+                    <p>
+                        <span>Start Time</span>
+                        <strong>{{ fitness_class.start_time }}</strong>
+                    </p>
+
+                    <p>
+                        <span>End Time</span>
+                        <strong>{{ fitness_class.end_time }}</strong>
+                    </p>
+
+                    <p>
+                        <span>Capacity</span>
+                        <strong>{{ fitness_class.capacity }}</strong>
+                    </p>
+
+                    <p>
+                        <span>Booked</span>
+                        <strong>{{ fitness_class.bookings.count }}</strong>
+                    </p>
+
+                </div>
+
+                {% if fitness_class.id in booked_class_ids %}
+
+                    <div class="status booked">
+                        ✓ Already Booked
+                    </div>
+
+                {% elif fitness_class.bookings.count >= fitness_class.capacity %}
+
+                    <div class="status full">
+                        Class Full
+                    </div>
+
+                {% else %}
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <input
+                            type="hidden"
+                            name="class_id"
+                            value="{{ fitness_class.id }}"
+                        >
+
+                        <button type="submit">
+                            Book This Class →
+                        </button>
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty">
+                <h2>No Fitness Classes Available</h2>
+                <p>Please check again later.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <h2 class="section-title">My Bookings</h2>
+
+    {% for booking in bookings %}
+
+        <div class="class-card my-booking">
+
+            <h2>{{ booking.fitness_class.title }}</h2>
+
+            <p>
+                <strong>Date:</strong>
+                {{ booking.fitness_class.class_date }}
+            </p>
+
+            <p>
+                <strong>Booking Date:</strong>
+                {{ booking.booking_date }}
+            </p>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty">
+            <h3>No Bookings Yet</h3>
+            <p>You have not booked any fitness classes yet.</p>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

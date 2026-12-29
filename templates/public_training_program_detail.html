@@ -1,0 +1,134 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ program.title }} | Cuspis Athlete Hub{% endblock %}
+
+{% block extra_css %}
+<style>
+    .program-detail {
+        max-width: 900px;
+        margin: 25px auto;
+        padding: 35px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        color: var(--text);
+    }
+
+    .program-detail h1 {
+        font-size: clamp(28px, 5vw, 42px);
+        margin-bottom: 18px;
+    }
+
+    .program-detail h1 span {
+        color: var(--primary);
+    }
+
+    .program-description {
+        color: var(--muted);
+        line-height: 1.8;
+        margin: 22px 0;
+        white-space: pre-line;
+    }
+
+    .program-info {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+        margin: 25px 0;
+    }
+
+    .info-card {
+        background: var(--surface-light);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+    }
+
+    .info-card strong {
+        display: block;
+        color: var(--primary);
+        margin-bottom: 8px;
+    }
+
+    .program-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+    .program-actions a {
+        display: inline-block;
+        padding: 13px 22px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        background: var(--primary);
+        color: #101411;
+        transition: 0.3s;
+    }
+
+    .program-actions a:hover {
+        transform: translateY(-3px);
+        filter: brightness(1.1);
+    }
+
+    .program-actions .back-link {
+        background: var(--surface-light);
+        color: var(--text);
+        border: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+        .program-detail {
+            padding: 22px 17px;
+        }
+
+        .program-info {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="program-detail">
+
+    <h1>{{ program.title }} <span>Details</span></h1>
+
+    <p class="program-description">
+        {{ program.description }}
+    </p>
+
+    <div class="program-info">
+
+        <div class="info-card">
+            <strong>Program Duration</strong>
+            {{ program.duration_weeks }} Weeks
+        </div>
+
+        <div class="info-card">
+            <strong>Difficulty Level</strong>
+            {{ program.get_difficulty_level_display }}
+        </div>
+
+    </div>
+
+    <div class="program-actions">
+
+        <a href="{% url 'register' %}">
+            Register Now
+        </a>
+
+        <a href="{% url 'public_training_programs' %}" class="back-link">
+            Back to Programs
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,188 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Memberships | Cuspis Athlete Hub{% endblock %}
+
+{% block extra_css %}
+<style>
+    .main-container {
+        background: var(--background);
+        color: var(--text);
+        max-width: 100%;
+        min-height: 100vh;
+        margin: 0;
+        padding: 40px 6%;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .page-header h1 {
+        color: var(--primary);
+        font-size: 30px;
+        margin-bottom: 12px;
+    }
+
+    .page-header p {
+        color: var(--muted);
+    }
+
+    .membership-list {
+        max-width: 750px;
+        margin: auto;
+    }
+
+    .membership {
+        background: var(--surface);
+        padding: 26px;
+        margin: 22px auto;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        transition: 0.2s ease;
+    }
+
+    .membership:hover {
+        border-color: var(--primary);
+        transform: translateY(-3px);
+    }
+
+    .membership h2 {
+        color: var(--primary);
+        font-size: 22px;
+        margin: 0 0 20px;
+    }
+
+    .membership-details {
+        color: var(--muted);
+        line-height: 1.9;
+    }
+
+    .membership-details p {
+        margin: 9px 0;
+    }
+
+    .membership-details strong {
+        color: var(--text);
+    }
+
+    .status {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 7px 13px;
+        border-radius: 20px;
+        background: var(--surface-light);
+        color: var(--primary);
+        font-weight: 700;
+        border: 1px solid var(--border);
+    }
+
+    .empty {
+        background: var(--surface);
+        padding: 35px 25px;
+        text-align: center;
+        border-radius: var(--radius);
+        border: 1px dashed var(--border);
+        color: var(--muted);
+    }
+
+    .empty h2 {
+        color: var(--primary);
+        margin-top: 0;
+    }
+
+    .back {
+        display: block;
+        width: fit-content;
+        margin: 35px auto 10px;
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .back:hover {
+        color: var(--primary-dark);
+    }
+
+    @media (max-width: 600px) {
+        .main-container {
+            padding: 25px 5%;
+        }
+
+        .page-header h1 {
+            font-size: 25px;
+        }
+
+        .membership {
+            padding: 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="main-container">
+
+    <div class="page-header">
+        <h1>My Memberships</h1>
+        <p>View your membership details and subscription status.</p>
+    </div>
+
+    <div class="membership-list">
+
+        {% for membership in memberships %}
+
+            <div class="membership">
+
+                <h2>{{ membership.membership_plan.name }}</h2>
+
+                <div class="membership-details">
+
+                    <p>
+                        <strong>Plan Type:</strong>
+                        {{ membership.membership_plan.get_plan_type_display }}
+                    </p>
+
+                    <p>
+                        <strong>Price:</strong>
+                        ₹{{ membership.membership_plan.price }}
+                    </p>
+
+                    <p>
+                        <strong>Start Date:</strong>
+                        {{ membership.start_date }}
+                    </p>
+
+                    <p>
+                        <strong>End Date:</strong>
+                        {{ membership.end_date }}
+                    </p>
+
+                    <p class="status">
+                        Status: {{ membership.get_status_display }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty">
+                <h2>No Membership Found</h2>
+                <p>You do not have any membership yet.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <a class="back" href="{% url 'athlete_dashboard' %}">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,185 @@
+
+{% extends 'base.html' %}
+
+{% block title %}About Us | Cuspis Athlete Hub{% endblock %}
+
+{% block extra_css %}
+<style>
+    .about-container {
+        max-width: 1100px;
+        margin: auto;
+        padding: 45px 6%;
+        color: var(--text);
+    }
+
+    .about-hero {
+        text-align: center;
+        padding: 65px 25px;
+        background: linear-gradient(135deg, #191f1a, #222a23);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+    }
+
+    .about-hero h1 {
+        color: var(--primary);
+        font-size: 38px;
+        margin-bottom: 18px;
+    }
+
+    .about-hero p {
+        max-width: 750px;
+        margin: auto;
+        color: var(--muted);
+        line-height: 1.8;
+        font-size: 17px;
+    }
+
+    .about-content {
+        margin-top: 45px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .about-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 28px;
+    }
+
+    .about-card h2 {
+        color: var(--primary);
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+
+    .about-card p {
+        color: var(--muted);
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    .about-cta {
+        text-align: center;
+        margin-top: 45px;
+        padding: 35px 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+    }
+
+    .about-cta h2 {
+        color: var(--primary);
+        margin-bottom: 15px;
+    }
+
+    .about-cta a {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 13px 28px;
+        background: var(--primary);
+        color: #101411;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 700;
+    }
+
+    @media (max-width: 600px) {
+        .about-container {
+            padding: 25px 15px;
+        }
+
+        .about-hero {
+            padding: 40px 18px;
+        }
+
+        .about-hero h1 {
+            font-size: 28px;
+        }
+
+        .about-hero p {
+            font-size: 15px;
+        }
+
+        .about-content {
+            grid-template-columns: 1fr;
+            margin-top: 25px;
+        }
+
+        .about-card {
+            text-align: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="about-container">
+
+    <section class="about-hero">
+        <h1>About Cuspis Athlete Hub</h1>
+
+        <p>
+            Cuspis Athlete Hub is an athlete and fitness management
+            platform designed to bring athletes, coaches and fitness
+            activities together in one place.
+        </p>
+    </section>
+
+    <section class="about-content">
+
+        <div class="about-card">
+            <h2>Our Purpose</h2>
+            <p>
+                Our purpose is to make fitness management easier by
+                providing a platform where athletes can explore
+                training programs, view workout schedules and track
+                their fitness progress.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h2>Our Mission</h2>
+            <p>
+                We aim to support a consistent fitness journey through
+                organized training information, coach guidance and
+                accessible fitness management features.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h2>For Athletes</h2>
+            <p>
+                Athletes can explore training options, join available
+                fitness activities, maintain workout records and
+                view schedules assigned by their coaches.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h2>For Coaches</h2>
+            <p>
+                Coaches can manage workout schedules, connect with
+                athletes and review their fitness progress through
+                the platform.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="about-cta">
+        <h2>Start Your Fitness Journey</h2>
+
+        <p>
+            Join Cuspis Athlete Hub and take a step towards
+            organized fitness management.
+        </p>
+
+        <a href="{% url 'register' %}">Register Now</a>
+    </section>
+
+</div>
+
+{% endblock %}
