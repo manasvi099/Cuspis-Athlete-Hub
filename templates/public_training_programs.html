@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 
 {% block title %}Training Programs | Cuspis Athlete Hub{% endblock %}
@@ -6,143 +5,257 @@
 {% block extra_css %}
 <style>
     .programs-container {
-        max-width: 1150px;
+        max-width: 1250px;
         margin: auto;
-        padding: 45px 6%;
+        padding: 45px 25px;
         color: var(--text);
     }
 
+    /* HEADER */
+
     .programs-header {
+        padding: 65px 25px;
         text-align: center;
-        padding: 55px 20px;
-        background: linear-gradient(135deg, #191f1a, #222a23);
+        background: linear-gradient(135deg, #111914, #253328);
         border: 1px solid var(--border);
-        border-radius: 20px;
+        border-radius: 22px;
+    }
+
+    .program-label {
+        color: var(--primary);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
     }
 
     .programs-header h1 {
+        color: white;
+        font-size: clamp(32px, 4vw, 46px);
+        font-weight: 800;
+        margin: 16px 0;
+    }
+
+    .programs-header h1 span {
         color: var(--primary);
-        font-size: 36px;
-        margin-bottom: 15px;
     }
 
     .programs-header p {
-        color: var(--muted);
-        line-height: 1.8;
+        color: #bdc8bd;
+        line-height: 1.9;
         max-width: 700px;
         margin: auto;
+        font-size: 15px;
     }
+
+    /* SECTION HEADING */
+
+    .program-section-heading {
+        margin-top: 65px;
+        margin-bottom: 28px;
+    }
+
+    .program-section-heading h2 {
+        color: var(--text);
+        font-size: 27px;
+        margin-bottom: 10px;
+    }
+
+    .program-section-heading p {
+        color: var(--muted);
+        line-height: 1.7;
+    }
+
+    /* PROGRAM GRID */
 
     .programs-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px;
-        margin-top: 40px;
+        gap: 22px;
     }
 
     .program-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 25px;
+        min-width: 0;
         display: flex;
         flex-direction: column;
+        padding: 28px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 17px;
+        transition: 0.25s ease;
+    }
+
+    .program-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--primary);
+        box-shadow: 0 14px 30px rgba(0,0,0,0.18);
+    }
+
+    .program-icon {
+        width: 55px;
+        height: 55px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(151,220,115,0.12);
+        border-radius: 14px;
+        font-size: 27px;
+        margin-bottom: 22px;
     }
 
     .program-card h2 {
         color: var(--primary);
         font-size: 21px;
-        margin-bottom: 14px;
+        line-height: 1.4;
+        margin-bottom: 13px;
     }
 
     .program-card p {
         color: var(--muted);
-        line-height: 1.7;
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 18px;
     }
+
+    /* PROGRAM INFORMATION */
 
     .program-info {
-        margin-top: 18px;
-        padding-top: 15px;
+        margin-top: auto;
+        padding: 17px 0;
         border-top: 1px solid var(--border);
-        color: var(--text);
-        line-height: 1.9;
+        border-bottom: 1px solid var(--border);
     }
 
-    .program-info strong {
-        color: var(--primary);
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 0;
+        font-size: 13px;
     }
+
+    .info-row strong {
+        color: var(--muted);
+    }
+
+    .info-value {
+        color: var(--text);
+        font-weight: 700;
+        text-align: right;
+    }
+
+    .difficulty-badge {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 20px;
+        background: rgba(151,220,115,0.12);
+        color: var(--primary);
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+    /* BUTTONS */
 
     .program-buttons {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
-        margin-top: auto;
-        padding-top: 22px;
+        margin-top: 22px;
     }
 
     .program-buttons a {
-        display: inline-block;
-        padding: 11px 17px;
+        flex: 1;
+        min-width: 105px;
+        text-align: center;
+        padding: 12px 13px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 800;
+        transition: 0.25s ease;
+    }
+
+    .details-link {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text);
+    }
+
+    .register-link {
         background: var(--primary);
         color: #101411;
-        text-decoration: none;
-        border-radius: 8px;
-        font-weight: 700;
-        font-size: 13px;
-        transition: 0.3s;
+        border: 1px solid var(--primary);
     }
 
     .program-buttons a:hover {
         transform: translateY(-3px);
-        filter: brightness(1.1);
+        border-color: var(--primary);
     }
 
-    .program-buttons .details-link {
-        background: var(--surface-light);
-        color: var(--text);
-        border: 1px solid var(--border);
-    }
+    /* EMPTY MESSAGE */
 
-    .program-cta {
+    .empty-message {
+        grid-column: 1 / -1;
+        padding: 50px 20px;
         text-align: center;
-        margin-top: 45px;
-        padding: 35px 20px;
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: var(--radius);
+        border-radius: 16px;
     }
 
-    .program-cta h2 {
+    .empty-message h2 {
         color: var(--primary);
         margin-bottom: 12px;
     }
 
-    .program-cta p {
+    .empty-message p {
         color: var(--muted);
+    }
+
+    /* CTA */
+
+    .program-cta {
+        text-align: center;
+        margin-top: 70px;
+        padding: 55px 25px;
+        background: linear-gradient(135deg, #172219, #26372a);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+    }
+
+    .program-cta h2 {
+        color: var(--primary);
+        font-size: clamp(25px, 3vw, 34px);
+        margin-bottom: 15px;
+    }
+
+    .program-cta p {
+        color: #c1cbbf;
+        line-height: 1.8;
+        max-width: 600px;
+        margin: auto;
     }
 
     .program-cta a {
         display: inline-block;
-        margin-top: 15px;
-        padding: 13px 28px;
+        margin-top: 25px;
+        padding: 14px 28px;
         background: var(--primary);
         color: #101411;
         text-decoration: none;
-        border-radius: 8px;
-        font-weight: 700;
+        border-radius: 9px;
+        font-weight: 800;
+        transition: 0.25s ease;
     }
 
-    .empty-message {
-        grid-column: 1 / -1;
-        text-align: center;
-        padding: 35px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        color: var(--muted);
+    .program-cta a:hover {
+        transform: translateY(-4px);
+        background: var(--primary-dark);
     }
 
-    @media (max-width: 768px) {
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
         .programs-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
@@ -150,28 +263,37 @@
 
     @media (max-width: 600px) {
         .programs-container {
-            padding: 25px 15px;
+            padding: 22px 14px;
         }
 
         .programs-header {
-            padding: 40px 18px;
+            padding: 42px 18px;
         }
 
         .programs-header h1 {
-            font-size: 28px;
+            font-size: 30px;
+        }
+
+        .program-section-heading {
+            margin-top: 45px;
+        }
+
+        .program-section-heading h2 {
+            font-size: 23px;
         }
 
         .programs-grid {
             grid-template-columns: 1fr;
-            margin-top: 25px;
+            gap: 16px;
         }
 
         .program-card {
-            text-align: center;
+            padding: 24px 20px;
         }
 
-        .program-buttons {
-            justify-content: center;
+        .program-cta {
+            margin-top: 45px;
+            padding: 40px 20px;
         }
     }
 </style>
@@ -183,80 +305,122 @@
 <div class="programs-container">
 
     <section class="programs-header">
-        <h1>Our Training Programs</h1>
+
+        <div class="program-label">
+            TRAIN WITH PURPOSE
+        </div>
+
+        <h1>
+            Explore Our <span>Training Programs</span>
+        </h1>
 
         <p>
-            Explore our available training programs and find
-            the right fitness routine for your goals.
-            Whether you are a beginner or an advanced athlete,
-            discover programs designed to support your progress.
+            Discover training programs designed to support your
+            fitness journey. Whether you are a beginner or an
+            advanced athlete, find a program that matches your goals.
         </p>
+
     </section>
 
 
-    <section class="programs-grid">
+    <section>
 
-        {% for program in programs %}
+        <div class="program-section-heading">
 
-            <div class="program-card">
+            <h2>Available Training Programs</h2>
 
-                <h2>{{ program.title }}</h2>
+            <p>
+                Explore the available programs and learn more about
+                their duration and difficulty levels.
+            </p>
 
-                <p>{{ program.description }}</p>
+        </div>
 
-                <div class="program-info">
 
-                    <div>
-                        <strong>Difficulty:</strong>
-                        {{ program.get_difficulty_level_display }}
+        <div class="programs-grid">
+
+            {% for program in programs %}
+
+                <div class="program-card">
+
+                    <div class="program-icon">🏋️</div>
+
+                    <h2>{{ program.title }}</h2>
+
+                    <p>{{ program.description }}</p>
+
+                    <div class="program-info">
+
+                        <div class="info-row">
+                            <strong>Difficulty Level</strong>
+
+                            <span class="difficulty-badge">
+                                {{ program.get_difficulty_level_display }}
+                            </span>
+                        </div>
+
+                        <div class="info-row">
+                            <strong>Duration</strong>
+
+                            <span class="info-value">
+                                {{ program.duration_weeks }} Weeks
+                            </span>
+                        </div>
+
                     </div>
 
-                    <div>
-                        <strong>Duration:</strong>
-                        {{ program.duration_weeks }} Weeks
+
+                    <div class="program-buttons">
+
+                        <a
+                            href="{% url 'public_training_program_detail' program.id %}"
+                            class="details-link"
+                        >
+                            View Details
+                        </a>
+
+                        <a
+                            href="{% url 'register' %}"
+                            class="register-link"
+                        >
+                            Register Now
+                        </a>
+
                     </div>
 
                 </div>
 
-                <div class="program-buttons">
+            {% empty %}
 
-                    <a
-                        href="{% url 'public_training_program_detail' program.id %}"
-                        class="details-link"
-                    >
-                        View Details
-                    </a>
+                <div class="empty-message">
 
-                    <a href="{% url 'register' %}">
-                        Register Now
-                    </a>
+                    <h2>No Training Programs Available</h2>
+
+                    <p>
+                        Please check back later for available programs.
+                    </p>
 
                 </div>
 
-            </div>
+            {% endfor %}
 
-        {% empty %}
-
-            <div class="empty-message">
-                <h2>No Training Programs Available</h2>
-                <p>Please check back later for available programs.</p>
-            </div>
-
-        {% endfor %}
+        </div>
 
     </section>
 
 
     <section class="program-cta">
 
-        <h2>Ready to Start Training?</h2>
+        <h2>Ready to Start Your Training?</h2>
 
         <p>
-            Register as an athlete and begin your fitness journey
-            with Cuspis Athlete Hub.
+            Take the first step towards your fitness goals.
+            Register with Cuspis Athlete Hub and explore your training options.
         </p>
 
-        <a href="{% url 'register' %}">Register Now</a>
+        <a href="{% url 'register' %}">
+            Join Cuspis Today
+        </a>
 
     </section>
 

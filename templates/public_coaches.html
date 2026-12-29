@@ -6,115 +6,225 @@
 {% block extra_css %}
 <style>
     .coaches-page {
-        max-width: 1200px;
+        max-width: 1250px;
         margin: auto;
-        padding: 55px 6%;
+        padding: 65px 6%;
         color: var(--text);
     }
 
-    .coaches-header {
+    .coaches-hero {
         text-align: center;
-        margin-bottom: 40px;
+        padding: 55px 25px;
+        margin-bottom: 45px;
+        border-radius: 22px;
+        background:
+            linear-gradient(135deg, rgba(12, 22, 16, .96), rgba(25, 45, 29, .88)),
+            url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=85')
+            center/cover;
+        border: 1px solid var(--border);
     }
 
-    .coaches-header h1 {
-        font-size: clamp(30px, 5vw, 46px);
-        margin-bottom: 12px;
+    .coaches-label {
+        display: inline-block;
+        color: var(--primary);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 15px;
     }
 
-    .coaches-header h1 span {
+    .coaches-hero h1 {
+        font-size: clamp(32px, 5vw, 52px);
+        margin: 0 0 15px;
+        color: #ffffff;
+    }
+
+    .coaches-hero h1 span {
         color: var(--primary);
     }
 
-    .coaches-header p {
-        color: var(--muted);
-        line-height: 1.7;
+    .coaches-hero p {
+        max-width: 650px;
+        margin: auto;
+        color: #d1d9d2;
+        line-height: 1.8;
+        font-size: 15px;
     }
 
     .coaches-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 22px;
+        gap: 25px;
     }
 
     .coach-card {
+        position: relative;
+        overflow: hidden;
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 26px;
-        transition: transform 0.2s ease, border-color 0.2s ease;
+        border-radius: 18px;
+        padding: 28px;
+        transition: transform .25s ease, border-color .25s ease;
+    }
+
+    .coach-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: var(--primary);
     }
 
     .coach-card:hover {
-        transform: translateY(-5px);
+        transform: translateY(-7px);
         border-color: var(--primary);
     }
 
-    .coach-card h2 {
+    .coach-avatar {
+        width: 65px;
+        height: 65px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(120, 220, 120, .12);
+        border: 1px solid var(--primary);
         color: var(--primary);
-        font-size: 22px;
-        margin-bottom: 8px;
-        overflow-wrap: anywhere;
+        font-size: 25px;
+        font-weight: 800;
+        margin-bottom: 22px;
     }
 
-    .coach-card p {
-        color: var(--muted);
-        line-height: 1.7;
+    .coach-card h2 {
+        color: var(--text);
+        font-size: 21px;
+        line-height: 1.4;
+        margin: 0 0 10px;
         overflow-wrap: anywhere;
     }
 
     .coach-specialization {
-        color: var(--text) !important;
-        font-weight: 600;
-        margin-bottom: 15px;
+        display: inline-block;
+        color: var(--primary);
+        background: rgba(120, 220, 120, .10);
+        border-radius: 6px;
+        padding: 7px 11px;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 18px;
+        overflow-wrap: anywhere;
+    }
+
+    .coach-info {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 18px;
     }
 
     .coach-detail {
-        margin: 9px 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    .coach-detail strong {
+        color: var(--text);
+    }
+
+    .coach-bio {
+        border-top: 1px solid var(--border);
+        padding-top: 17px;
+        margin-top: 15px;
+        color: var(--muted);
         font-size: 14px;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
     }
 
     .empty-state {
         text-align: center;
-        padding: 45px 20px;
+        padding: 55px 25px;
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: var(--radius);
+        border-radius: 18px;
+    }
+
+    .empty-state h2 {
+        color: var(--primary);
+        margin-bottom: 12px;
+    }
+
+    .empty-state p {
         color: var(--muted);
+        line-height: 1.7;
     }
 
     .coach-cta {
         text-align: center;
-        margin-top: 45px;
+        margin-top: 55px;
+        padding: 40px 20px;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        background: var(--surface);
+    }
+
+    .coach-cta h2 {
+        font-size: clamp(23px, 4vw, 32px);
+        margin-bottom: 12px;
+    }
+
+    .coach-cta p {
+        color: var(--muted);
+        line-height: 1.7;
+        margin-bottom: 22px;
     }
 
     .coach-cta a {
         display: inline-block;
         background: var(--primary);
         color: #101411;
-        padding: 13px 25px;
+        padding: 14px 27px;
         border-radius: 8px;
         text-decoration: none;
-        font-weight: 700;
+        font-weight: 800;
+        transition: transform .2s ease;
     }
 
-    @media (max-width: 850px) {
+    .coach-cta a:hover {
+        transform: translateY(-3px);
+    }
+
+    @media (max-width: 900px) {
         .coaches-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
     }
 
-    @media (max-width: 580px) {
+    @media (max-width: 600px) {
         .coaches-page {
             padding: 35px 18px;
         }
 
+        .coaches-hero {
+            padding: 42px 18px;
+            margin-bottom: 30px;
+        }
+
         .coaches-grid {
             grid-template-columns: 1fr;
+            gap: 18px;
         }
 
         .coach-card {
-            padding: 22px;
+            padding: 23px;
+        }
+
+        .coach-cta {
+            margin-top: 35px;
         }
     }
 </style>
@@ -125,14 +235,17 @@
 
 <div class="coaches-page">
 
-    <div class="coaches-header">
-        <h1>Meet Our <span>Coaches</span></h1>
+    <section class="coaches-hero">
+        <span class="coaches-label">Expert Guidance • Better Results</span>
+
+        <h1>Meet Our <span>Expert Coaches</span></h1>
 
         <p>
-            Learn from experienced fitness professionals
-            who guide you towards your fitness goals.
+            Train with dedicated fitness professionals who bring
+            knowledge, experience and motivation to help you achieve
+            your personal fitness goals.
         </p>
-    </div>
+    </section>
 
 
     {% if coaches %}
@@ -143,35 +256,45 @@
 
                 <div class="coach-card">
 
+                    <div class="coach-avatar">
+                        {{ coach.user_profile.user.first_name|default:coach.user_profile.user.username|slice:":1"|upper }}
+                    </div>
+
                     <h2>
                         {{ coach.user_profile.user.get_full_name|default:coach.user_profile.user.username }}
                     </h2>
 
-                    <p class="coach-specialization">
+                    <div class="coach-specialization">
                         {{ coach.specialization }}
-                    </p>
+                    </div>
 
-                    <p class="coach-detail">
-                        <strong>Experience:</strong>
-                        {{ coach.experience_years }} years
-                    </p>
+                    <div class="coach-info">
 
-                    {% if coach.qualification %}
                         <p class="coach-detail">
-                            <strong>Qualification:</strong>
-                            {{ coach.qualification }}
+                            <strong>Experience:</strong>
+                            {{ coach.experience_years }} years
                         </p>
-                    {% endif %}
 
-                    {% if coach.certification %}
-                        <p class="coach-detail">
-                            <strong>Certification:</strong>
-                            {{ coach.certification }}
-                        </p>
-                    {% endif %}
+                        {% if coach.qualification %}
+                            <p class="coach-detail">
+                                <strong>Qualification:</strong>
+                                {{ coach.qualification }}
+                            </p>
+                        {% endif %}
+
+                        {% if coach.certification %}
+                            <p class="coach-detail">
+                                <strong>Certification:</strong>
+                                {{ coach.certification }}
+                            </p>
+                        {% endif %}
+
+                    </div>
 
                     {% if coach.bio %}
-                        <p>{{ coach.bio }}</p>
+                        <div class="coach-bio">
+                            {{ coach.bio }}
+                        </div>
                     {% endif %}
 
                 </div>
@@ -194,11 +317,20 @@
     {% endif %}
 
 
-    <div class="coach-cta">
+    <section class="coach-cta">
+
+        <h2>Ready to Start Your Fitness Journey?</h2>
+
+        <p>
+            Join Cuspis Athlete Hub and take the first step
+            towards a stronger and healthier lifestyle.
+        </p>
+
         <a href="{% url 'register' %}">
             Join Cuspis Athlete Hub
         </a>
-    </div>
+
+    </section>
 
 </div>
 

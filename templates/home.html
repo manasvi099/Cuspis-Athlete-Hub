@@ -1,207 +1,341 @@
-
 {% extends 'base.html' %}
 
 {% block title %}Home | Cuspis Athlete Hub{% endblock %}
 
 {% block extra_css %}
 <style>
-    * {
-        box-sizing: border-box;
-    }
-
     .home-container {
         width: 100%;
-        max-width: 1200px;
+        max-width: 1250px;
         margin: 0 auto;
-        background: var(--background);
-        color: var(--text);
         padding: 45px 25px;
-        min-height: 100vh;
-        overflow-x: hidden;
+        color: var(--text);
+        overflow: hidden;
     }
 
+    /* HERO SECTION */
+
     .hero {
-        width: 100%;
-        background: linear-gradient(135deg, #191f1a, #222a23);
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: center;
+        gap: 35px;
+        min-height: 490px;
+        padding: 55px;
+        background: linear-gradient(135deg, #111914, #202b22);
         border: 1px solid var(--border);
-        border-radius: 20px;
-        padding: 90px 25px;
-        text-align: center;
+        border-radius: 24px;
         position: relative;
         overflow: hidden;
     }
 
-    .hero h1 {
+    .hero-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-label {
+        display: inline-block;
+        padding: 9px 16px;
+        margin-bottom: 22px;
+        border: 1px solid rgba(151, 220, 115, 0.35);
+        border-radius: 30px;
         color: var(--primary);
-        font-size: 44px;
+        background: rgba(151, 220, 115, 0.08);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+    }
+
+    .hero h1 {
+        color: white;
+        font-size: clamp(36px, 4.5vw, 58px);
+        line-height: 1.08;
         font-weight: 800;
         margin: 0 0 18px;
-        text-align: center;
+        letter-spacing: -1.5px;
+    }
+
+    .hero h1 span {
+        color: var(--primary);
     }
 
     .hero h2 {
-        color: var(--text);
-        font-size: 24px;
-        margin: 0 0 20px;
-        text-align: center;
+        color: #dce5dc;
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 18px;
     }
 
     .hero p {
-        color: var(--muted);
-        font-size: 17px;
-        line-height: 1.8;
-        max-width: 700px;
-        margin: 0 auto 30px;
-        text-align: center;
+        color: #aebcaf;
+        font-size: 15px;
+        line-height: 1.9;
+        max-width: 510px;
+        margin-bottom: 30px;
     }
 
     .hero-buttons {
         display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 15px;
+        gap: 14px;
         flex-wrap: wrap;
-        width: 100%;
     }
 
     .hero-buttons a {
         display: inline-block;
-        padding: 14px 32px;
+        padding: 14px 27px;
         border-radius: 9px;
         text-decoration: none;
-        font-weight: 700;
-        text-align: center;
-        transition: 0.2s ease;
+        font-size: 14px;
+        font-weight: 800;
+        transition: 0.25s ease;
     }
 
     .login-btn {
         background: var(--primary);
         color: #101411;
+        border: 1px solid var(--primary);
     }
 
     .register-btn {
         background: transparent;
-        color: var(--primary);
-        border: 1px solid var(--primary);
+        color: white;
+        border: 1px solid #788778;
     }
 
     .hero-buttons a:hover {
-        transform: translateY(-3px);
+        transform: translateY(-4px);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+    }
+
+    .login-btn:hover {
         background: var(--primary-dark);
         color: #101411;
     }
 
-    .features-section {
+    .register-btn:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+    }
+
+    /* HERO IMAGE */
+
+    .hero-image {
         width: 100%;
-        max-width: 1150px;
-        margin: 65px auto 20px;
+        min-height: 350px;
+        border-radius: 20px;
+        background:
+            linear-gradient(
+                90deg,
+                rgba(17, 25, 20, 0.05),
+                rgba(17, 25, 20, 0.0)
+            ),
+            url("https://images.unsplash.com/photo-1709315957145-a4bad1feef28?auto=format&fit=crop&w=1200&q=85");
+        background-size: cover;
+        background-position: center;
+        border: 1px solid rgba(255,255,255,0.12);
+        box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+        position: relative;
     }
 
-    .features-section h2 {
+    .image-caption {
+        position: absolute;
+        left: 18px;
+        bottom: 18px;
+        padding: 12px 17px;
+        background: rgba(12, 18, 13, 0.85);
+        border: 1px solid rgba(151, 220, 115, 0.35);
+        border-radius: 10px;
+        color: white;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .image-caption span {
+        color: var(--primary);
+    }
+
+    /* FEATURES */
+
+    .features-section {
+        margin: 85px auto 30px;
+    }
+
+    .section-heading {
         text-align: center;
+        margin-bottom: 38px;
+    }
+
+    .section-label {
+        color: var(--primary);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .section-heading h2 {
         color: var(--text);
-        font-size: 28px;
-        margin-bottom: 12px;
+        font-size: clamp(25px, 3vw, 34px);
+        margin: 12px 0;
+        font-weight: 800;
     }
 
-    .features-subtitle {
-        text-align: center;
+    .section-heading p {
         color: var(--muted);
-        margin-bottom: 30px;
-        line-height: 1.6;
+        line-height: 1.7;
+        max-width: 650px;
+        margin: 0 auto;
     }
 
     .features-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 20px;
-        width: 100%;
     }
 
     .feature-card {
         min-width: 0;
+        padding: 30px 25px;
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 27px;
-        transition: 0.2s ease;
+        border-radius: 16px;
+        transition: 0.25s ease;
     }
 
     .feature-card:hover {
+        transform: translateY(-6px);
         border-color: var(--primary);
-        transform: translateY(-4px);
+        box-shadow: 0 12px 28px rgba(0,0,0,0.16);
     }
 
     .feature-icon {
-        font-size: 30px;
-        margin-bottom: 15px;
+        width: 55px;
+        height: 55px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        background: rgba(151, 220, 115, 0.12);
+        font-size: 27px;
+        margin-bottom: 20px;
     }
 
     .feature-card h3 {
         color: var(--primary);
-        font-size: 19px;
+        font-size: 18px;
         margin-bottom: 12px;
+        font-weight: 800;
     }
 
     .feature-card p {
         color: var(--muted);
-        line-height: 1.7;
+        font-size: 14px;
+        line-height: 1.8;
         margin: 0;
     }
 
+    /* BOTTOM CTA */
+
     .bottom-message {
-        width: 100%;
+        margin: 80px auto 20px;
+        padding: 55px 25px;
         text-align: center;
-        margin: 60px auto 20px;
-        padding: 30px 15px;
+        background: linear-gradient(135deg, #172219, #253428);
+        border: 1px solid var(--border);
+        border-radius: 20px;
     }
 
     .bottom-message h2 {
         color: var(--primary);
-        margin-bottom: 12px;
+        font-size: clamp(25px, 3vw, 34px);
+        margin-bottom: 15px;
+        font-weight: 800;
     }
 
     .bottom-message p {
-        color: var(--muted);
-        line-height: 1.7;
+        color: #c0cbbf;
+        line-height: 1.8;
+        margin: 0 auto;
+        max-width: 600px;
     }
 
-    @media (max-width: 768px) {
+    .bottom-message a {
+        display: inline-block;
+        margin-top: 24px;
+        padding: 13px 25px;
+        border-radius: 8px;
+        background: var(--primary);
+        color: #101411;
+        text-decoration: none;
+        font-weight: 800;
+        transition: 0.2s ease;
+    }
+
+    .bottom-message a:hover {
+        transform: translateY(-3px);
+        background: var(--primary-dark);
+    }
+
+    /* TABLET */
+
+    @media (max-width: 900px) {
+        .hero {
+            grid-template-columns: 1fr;
+            padding: 40px;
+        }
+
+        .hero-content {
+            text-align: center;
+        }
+
+        .hero p {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            justify-content: center;
+        }
+
+        .hero-image {
+            min-height: 320px;
+        }
+
         .features-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
     }
 
+    /* MOBILE */
+
     @media (max-width: 600px) {
         .home-container {
-            width: 100%;
-            padding: 20px 15px;
-            margin: 0 auto;
+            padding: 20px 14px;
         }
 
         .hero {
-            width: 100%;
-            padding: 45px 15px;
-            margin: 0 auto;
-            text-align: center;
+            padding: 35px 19px;
+            gap: 25px;
+            border-radius: 17px;
+        }
+
+        .hero-label {
+            font-size: 10px;
+            letter-spacing: 1.5px;
         }
 
         .hero h1 {
-            font-size: 29px;
-            line-height: 1.3;
-            text-align: center;
+            font-size: 34px;
+            line-height: 1.2;
         }
 
         .hero h2 {
-            font-size: 19px;
-            line-height: 1.5;
-            text-align: center;
+            font-size: 17px;
         }
 
         .hero p {
-            font-size: 15px;
-            line-height: 1.7;
-            text-align: center;
+            font-size: 14px;
         }
 
         .hero-buttons {
@@ -212,34 +346,30 @@
         .hero-buttons a {
             width: 100%;
             max-width: 260px;
-            padding: 13px 20px;
+            text-align: center;
+        }
+
+        .hero-image {
+            min-height: 250px;
         }
 
         .features-section {
-            margin: 45px auto 20px;
-            text-align: center;
-        }
-
-        .features-section h2 {
-            font-size: 23px;
-            text-align: center;
+            margin-top: 60px;
         }
 
         .features-grid {
-            grid-template-columns: minmax(0, 1fr);
-            gap: 15px;
+            grid-template-columns: 1fr;
+            gap: 14px;
         }
 
         .feature-card {
-            width: 100%;
-            text-align: center;
-            padding: 24px 18px;
+            padding: 25px 20px;
+            text-align: left;
         }
 
         .bottom-message {
-            margin: 40px auto 15px;
-            padding: 25px 10px;
-            text-align: center;
+            margin-top: 55px;
+            padding: 40px 20px;
         }
     }
 </style>
@@ -250,76 +380,139 @@
 <div class="home-container">
 
     <section class="hero">
-        <h1>CUSPIS ATHLETE HUB</h1>
-        <h2>Athlete and Fitness Management System</h2>
 
-        <p>
-            Take control of your fitness journey with Cuspis Athlete Hub.
-            Manage training programs, track workout progress,
-            explore fitness classes and stay connected with your coach.
-        </p>
+        <div class="hero-content">
 
-        <div class="hero-buttons">
-            <a href="{% url 'login' %}" class="login-btn">Login</a>
-            <a href="{% url 'register' %}" class="register-btn">Get Started</a>
+            <div class="hero-label">
+                TRAIN SMARTER. GET STRONGER.
+            </div>
+
+            <h1>
+                CUSPIS<br>
+                <span>ATHLETE HUB</span>
+            </h1>
+
+            <h2>Athlete and Fitness Management System</h2>
+
+            <p>
+                Take control of your fitness journey with Cuspis Athlete Hub.
+                Explore training programs, track your workout progress,
+                discover fitness classes and stay connected with your coach.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{% url 'login' %}" class="login-btn">
+                    Login
+                </a>
+
+                <a href="{% url 'register' %}" class="register-btn">
+                    Get Started
+                </a>
+            </div>
+
         </div>
+
+        <div class="hero-image">
+            <div class="image-caption">
+                <span>YOUR JOURNEY.</span> YOUR PROGRESS.
+            </div>
+        </div>
+
     </section>
+
 
     <section class="features-section">
 
-        <h2>Everything You Need for Your Fitness Journey</h2>
+        <div class="section-heading">
 
-        <p class="features-subtitle">
-            A complete platform to manage your fitness activities.
-        </p>
+            <div class="section-label">
+                OUR FEATURES
+            </div>
+
+            <h2>Everything You Need for Your Fitness Journey</h2>
+
+            <p>
+                One platform to organize your training,
+                monitor your progress and stay focused on your goals.
+            </p>
+
+        </div>
+
 
         <div class="features-grid">
 
             <div class="feature-card">
                 <div class="feature-icon">🏋️</div>
                 <h3>Training Programs</h3>
-                <p>Explore training programs designed to support your fitness goals.</p>
+                <p>
+                    Explore training programs designed to support
+                    your fitness goals and training level.
+                </p>
             </div>
 
             <div class="feature-card">
                 <div class="feature-icon">📅</div>
                 <h3>Workout Schedules</h3>
-                <p>View workout schedules assigned by your coach and manage your training routine.</p>
+                <p>
+                    View workout schedules assigned by your coach
+                    and organize your training routine.
+                </p>
             </div>
 
             <div class="feature-card">
                 <div class="feature-icon">📊</div>
                 <h3>Fitness Tracking</h3>
-                <p>Record your workouts, weight, duration and calories burned.</p>
+                <p>
+                    Record your workouts, weight, duration
+                    and calories burned.
+                </p>
             </div>
 
             <div class="feature-card">
                 <div class="feature-icon">💪</div>
                 <h3>Fitness Classes</h3>
-                <p>Explore available fitness classes and manage your class bookings.</p>
+                <p>
+                    Discover available fitness classes
+                    and manage your class bookings.
+                </p>
             </div>
 
             <div class="feature-card">
                 <div class="feature-icon">👨‍🏫</div>
                 <h3>Coach Management</h3>
-                <p>Stay connected with your coach and access assigned workout plans.</p>
+                <p>
+                    Stay connected with your coach
+                    and access assigned workout plans.
+                </p>
             </div>
 
             <div class="feature-card">
                 <div class="feature-icon">⭐</div>
                 <h3>Membership Plans</h3>
-                <p>Explore available membership plans and view your membership details.</p>
+                <p>
+                    Explore available membership plans
+                    and view your membership details.
+                </p>
             </div>
 
         </div>
+
     </section>
 
+
     <section class="bottom-message">
+
         <h2>Start Your Fitness Journey Today</h2>
+
         <p>
             Set your goals, stay consistent and keep improving
             with Cuspis Athlete Hub.
         </p>
+
+        <a href="{% url 'register' %}">
+            Join Cuspis Today
+        </a>
+
     </section>
 
 </div>

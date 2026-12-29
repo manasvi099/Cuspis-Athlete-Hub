@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 
 {% block title %}About Us | Cuspis Athlete Hub{% endblock %}
@@ -6,109 +5,249 @@
 {% block extra_css %}
 <style>
     .about-container {
-        max-width: 1100px;
+        max-width: 1250px;
         margin: auto;
-        padding: 45px 6%;
+        padding: 45px 25px;
         color: var(--text);
     }
 
+    /* HERO */
+
     .about-hero {
-        text-align: center;
-        padding: 65px 25px;
-        background: linear-gradient(135deg, #191f1a, #222a23);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 35px;
+        padding: 55px;
+        background: linear-gradient(135deg, #111914, #222d23);
         border: 1px solid var(--border);
-        border-radius: 20px;
+        border-radius: 22px;
     }
 
-    .about-hero h1 {
+    .about-hero-content {
+        text-align: left;
+    }
+
+    .about-label {
+        display: inline-block;
         color: var(--primary);
-        font-size: 38px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
         margin-bottom: 18px;
     }
 
-    .about-hero p {
-        max-width: 750px;
-        margin: auto;
-        color: var(--muted);
-        line-height: 1.8;
-        font-size: 17px;
+    .about-hero h1 {
+        color: white;
+        font-size: clamp(32px, 4vw, 48px);
+        line-height: 1.15;
+        margin-bottom: 20px;
+        font-weight: 800;
     }
 
+    .about-hero h1 span {
+        color: var(--primary);
+    }
+
+    .about-hero p {
+        color: #b7c3b8;
+        line-height: 1.9;
+        font-size: 15px;
+        margin: 0;
+    }
+
+    .about-image {
+        min-height: 330px;
+        border-radius: 16px;
+        background-image:
+            linear-gradient(rgba(0,0,0,0.08), rgba(0,0,0,0.15)),
+            url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=85");
+        background-size: cover;
+        background-position: center;
+        border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    /* INTRO */
+
+    .about-intro {
+        text-align: center;
+        max-width: 800px;
+        margin: 70px auto 40px;
+    }
+
+    .about-intro span {
+        color: var(--primary);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+    }
+
+    .about-intro h2 {
+        color: var(--text);
+        font-size: clamp(25px, 3vw, 34px);
+        margin: 12px 0;
+        font-weight: 800;
+    }
+
+    .about-intro p {
+        color: var(--muted);
+        line-height: 1.8;
+    }
+
+    /* CONTENT CARDS */
+
     .about-content {
-        margin-top: 45px;
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 22px;
+        gap: 20px;
     }
 
     .about-card {
+        padding: 30px;
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 28px;
+        border-radius: 16px;
+        transition: 0.25s ease;
+    }
+
+    .about-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary);
+        box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+    }
+
+    .about-card-icon {
+        width: 55px;
+        height: 55px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        background: rgba(151,220,115,0.12);
+        font-size: 27px;
+        margin-bottom: 18px;
     }
 
     .about-card h2 {
         color: var(--primary);
-        font-size: 22px;
-        margin-bottom: 15px;
+        font-size: 21px;
+        margin-bottom: 13px;
+        font-weight: 800;
     }
 
     .about-card p {
         color: var(--muted);
         line-height: 1.8;
+        font-size: 14px;
         margin: 0;
     }
 
+    /* CTA */
+
     .about-cta {
         text-align: center;
-        margin-top: 45px;
-        padding: 35px 20px;
-        background: var(--surface);
+        margin-top: 65px;
+        padding: 55px 25px;
+        background: linear-gradient(135deg, #172219, #26372a);
         border: 1px solid var(--border);
-        border-radius: var(--radius);
+        border-radius: 20px;
     }
 
     .about-cta h2 {
         color: var(--primary);
+        font-size: clamp(25px, 3vw, 34px);
         margin-bottom: 15px;
+        font-weight: 800;
+    }
+
+    .about-cta p {
+        color: #c1cbbf;
+        line-height: 1.8;
+        max-width: 600px;
+        margin: auto;
     }
 
     .about-cta a {
         display: inline-block;
-        margin-top: 15px;
-        padding: 13px 28px;
+        margin-top: 25px;
+        padding: 14px 28px;
         background: var(--primary);
         color: #101411;
         text-decoration: none;
-        border-radius: 8px;
-        font-weight: 700;
+        border-radius: 9px;
+        font-weight: 800;
+        transition: 0.25s ease;
+    }
+
+    .about-cta a:hover {
+        transform: translateY(-4px);
+        background: var(--primary-dark);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+        .about-hero {
+            grid-template-columns: 1fr;
+            padding: 40px;
+        }
+
+        .about-hero-content {
+            text-align: center;
+        }
+
+        .about-hero p {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .about-image {
+            min-height: 300px;
+        }
     }
 
     @media (max-width: 600px) {
         .about-container {
-            padding: 25px 15px;
+            padding: 22px 14px;
         }
 
         .about-hero {
-            padding: 40px 18px;
+            padding: 35px 20px;
+            gap: 25px;
         }
 
         .about-hero h1 {
-            font-size: 28px;
+            font-size: 32px;
         }
 
         .about-hero p {
-            font-size: 15px;
+            font-size: 14px;
+        }
+
+        .about-image {
+            min-height: 230px;
+        }
+
+        .about-intro {
+            margin: 50px auto 30px;
         }
 
         .about-content {
             grid-template-columns: 1fr;
-            margin-top: 25px;
+            gap: 15px;
         }
 
         .about-card {
-            text-align: center;
+            padding: 25px 20px;
+        }
+
+        .about-card h2 {
+            font-size: 19px;
+        }
+
+        .about-cta {
+            margin-top: 45px;
+            padding: 40px 20px;
         }
     }
 </style>
@@ -119,65 +258,125 @@
 <div class="about-container">
 
     <section class="about-hero">
-        <h1>About Cuspis Athlete Hub</h1>
+
+        <div class="about-hero-content">
+
+            <div class="about-label">
+                ABOUT OUR PLATFORM
+            </div>
+
+            <h1>
+                Empowering Your
+                <span>Fitness Journey</span>
+            </h1>
+
+            <p>
+                Cuspis Athlete Hub is an athlete and fitness management
+                platform designed to bring athletes, coaches and fitness
+                activities together in one place. Our goal is to make
+                fitness management organized, accessible and convenient.
+            </p>
+
+        </div>
+
+        <div class="about-image"></div>
+
+    </section>
+
+
+    <section class="about-intro">
+
+        <span>WHO WE ARE</span>
+
+        <h2>Fitness Management Made Organized</h2>
 
         <p>
-            Cuspis Athlete Hub is an athlete and fitness management
-            platform designed to bring athletes, coaches and fitness
-            activities together in one place.
+            We provide a centralized platform where athletes can
+            manage their fitness activities and coaches can guide
+            athletes through organized training schedules.
         </p>
+
     </section>
+
 
     <section class="about-content">
 
         <div class="about-card">
+
+            <div class="about-card-icon">🎯</div>
+
             <h2>Our Purpose</h2>
+
             <p>
                 Our purpose is to make fitness management easier by
                 providing a platform where athletes can explore
                 training programs, view workout schedules and track
                 their fitness progress.
             </p>
+
         </div>
 
+
         <div class="about-card">
+
+            <div class="about-card-icon">🚀</div>
+
             <h2>Our Mission</h2>
+
             <p>
                 We aim to support a consistent fitness journey through
                 organized training information, coach guidance and
                 accessible fitness management features.
             </p>
+
         </div>
 
+
         <div class="about-card">
+
+            <div class="about-card-icon">💪</div>
+
             <h2>For Athletes</h2>
+
             <p>
                 Athletes can explore training options, join available
                 fitness activities, maintain workout records and
                 view schedules assigned by their coaches.
             </p>
+
         </div>
 
+
         <div class="about-card">
+
+            <div class="about-card-icon">🏆</div>
+
             <h2>For Coaches</h2>
+
             <p>
                 Coaches can manage workout schedules, connect with
                 athletes and review their fitness progress through
                 the platform.
             </p>
+
         </div>
 
     </section>
 
+
     <section class="about-cta">
-        <h2>Start Your Fitness Journey</h2>
+
+        <h2>Your Fitness Journey Starts Here</h2>
 
         <p>
             Join Cuspis Athlete Hub and take a step towards
             organized fitness management.
         </p>
 
-        <a href="{% url 'register' %}">Register Now</a>
+        <a href="{% url 'register' %}">
+            Register Now
+        </a>
+
     </section>
 
 </div>
